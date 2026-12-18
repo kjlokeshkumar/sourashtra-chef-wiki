@@ -18,7 +18,7 @@ if (sidebar) {
       <div class="brand-badge">👨‍🍳</div>
       <div class="brand-name">Sourashtra Chef</div>
     </div>
-    <span class="version-pill">v1.26.0 · Confluence Wiki</span>
+    <span class="version-pill">v1.26.0 · Engineering Wiki</span>
     <div class="nav-label">Pages</div>
     ${NAV_ITEMS.map(
       (item) =>
