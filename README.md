@@ -1,5 +1,7 @@
 # Sourashtra Chef — Architecture & Tech Wiki
 
+> **🌐 [Open the Interactive HTML5 Architecture Wiki →](https://kjlokeshkumar.github.io/sourashtra-chef-wiki/)**
+
 **Sourashtra Chef** is a mobile-first kitchen companion for iOS and Android that scans your fridge and pantry with AI, curates 7-day authentic Sourashtra & Madurai meal plans, and builds a live **To Buy** shopping list.
 
 ---
