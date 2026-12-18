@@ -69,7 +69,7 @@ sequenceDiagram
     </section>
 
     <section>
-      <h2>3. 7-Day Plan, To Buy Diff &amp; Next-Day Expiry Loop</h2>
+      <h2>3. 7-Day Plan, Smart To Buy Sync &amp; Next-Day Expiry Loop</h2>
       <p class="lead">Offline-first meal planning paired with automated expiry notifications and daily cleanup.</p>
       <div class="diagram-box">
         <div class="diagram-toolbar">
@@ -77,7 +77,7 @@ sequenceDiagram
         </div>
         <div class="mermaid">
 flowchart LR
-    Plan["7-Day Meal Plan\n(Sun..Sat · Cached Offline)"] --> Diff["Ingredient Diff Engine\n(Plan Needs − Fridge & Pantry)"]
+    Plan["7-Day Meal Plan\n(Sun..Sat · Cached Offline)"] --> Diff["Missing-Ingredient Matcher\n(Plan Needs − Fridge & Pantry)"]
     Diff --> ToBuy["Live To Buy List"]
     Inventory["Inventory Items\n(with expirationDate)"] --> Notif["Local 9:00 AM Reminder\n(Day After Expiry)"]
     Notif -->|"Tap Notification"| Alerts["Kitchen Alerts Tab\n(Move to To Buy)"]
