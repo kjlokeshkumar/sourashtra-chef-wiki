@@ -15,50 +15,68 @@
     <div class="breadcrumb"><a href="index.html">Sourashtra Chef Wiki</a> / <strong>Product Features</strong></div>
 
     <section>
-      <h2>Product Features &amp; Capabilities (v1.26.0)</h2>
-      <p class="lead">End-to-end capabilities across the mobile app, AI pipeline, multi-appliance cooking companion, and admin portal.</p>
-      <div class="cards-2">
-        <div class="mini-card">
-          <h3>🍛 Cultural Welcome Hero Splash</h3>
-          <p>Animated 3-slide culinary showcase (simmering kadai, banana leaf Virundhu feast, crispy dosa &amp; sambar) on first launch, with a fast skippable hero on repeat opens.</p>
-        </div>
-        <div class="mini-card">
-          <h3>📷 AI Fridge Scan &amp; Override Learning</h3>
-          <p>Camera/library scan powered by Gemini Vision + culinary guardrails, interactive review with alternatives/renaming, and <code>scan_correction</code> telemetry.</p>
-        </div>
-        <div class="mini-card">
-          <h3>📅 7-Day Meal Plan &amp; Live To Buy Diff</h3>
-          <p>Authentic Sourashtra &amp; Madurai 7-day planner cached offline, automatically subtracting Fridge &amp; Pantry stock to build a live <strong>To Buy</strong> list.</p>
-        </div>
-        <div class="mini-card">
-          <h3>🍳 My Kitchen Appliances &amp; Per-Step Toggles</h3>
-          <p>Mix &amp; match 10 appliances (<strong>Madurai Classic</strong>, <strong>Hybrid Mix</strong>, <strong>Metro Kitchen</strong>, including LPG Gas Stove &amp; Food Processor). Each recipe step shows relevant inline tool chips that instantly rewrite that step's instructions.</p>
-        </div>
-        <div class="mini-card">
-          <h3>🎚️ Recipe Converter &amp; Metric / Imperial</h3>
-          <p>Interactive slider modal to scale portions, water/liquid ratios, cook times/whistles, and Air Fryer temperatures, with a one-tap <strong>Metric (°C · g · ml) ↔ Imperial (°F · oz · lb)</strong> toggle.</p>
-        </div>
-        <div class="mini-card">
-          <h3>⏱️ Multi-Timer Global Bar &amp; App Notifications</h3>
-          <p>Run multiple concurrent timers (Instant Pot 2-stage Natural Release, Air Fryer halfway flip, Grinder, Cooker Whistle Counter) visible across all tabs via the persistent top bar, firing local OS notifications when done.</p>
-        </div>
-        <div class="mini-card">
-          <h3>⏰ Next-Day Expiry &amp; Local Alerts</h3>
-          <p>Daily cleanup cron removes expired items the day after expiry, paired with on-device 9:00 AM reminders deep-linking straight to <strong>Alerts → Move to To Buy</strong>.</p>
-        </div>
-        <div class="mini-card">
-          <h3>✨ Nudges, Update Prompt &amp; Themes</h3>
-          <p>Soft dismissible sign-in &amp; store-update banners (<code>/api/version</code>), persistent bottom navigation across all tabs including <strong>Account</strong>, English / Tamil (<code>த</code>) localization, and <strong>Classic 3D</strong> ↔ <strong>Madurai Comedy</strong> themes.</p>
-        </div>
-        <div class="mini-card">
-          <h3>🛡️ Role-Split Admin Portal (Web + Mobile)</h3>
-          <p>Conditional mobile <strong>Admin</strong> tab + web dashboard showing DAU/WAU/MAU, Top Recipes, Top AI Scan Corrections, Feedback triage, Force Sign-Out, and Activity split into <strong>Users</strong>, <strong>Anon</strong>, and <strong>Admin</strong>.</p>
-        </div>
-        <div class="mini-card">
-          <h3>📊 Funnel &amp; Session Telemetry</h3>
-          <p>Privacy-safe <code>anonymousId</code> &amp; <code>sessionId</code> tracking for pre-login journeys, screen views, session duration, and last screen on background/sign-out.</p>
-        </div>
-      </div>
+      <h2>1. Kitchen Inventory, AI Scan &amp; Expiry</h2>
+      <p class="lead">Smart fridge/pantry tracking with AI vision recognition and automated freshness reminders.</p>
+      <table>
+        <thead>
+          <tr><th>Feature</th><th>Location</th><th>How It Works</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>🍛 Cultural Welcome Hero</strong></td><td>App Launch</td><td>3-slide animated culinary showcase (simmering kadai, banana leaf Virundhu, crispy dosa &amp; sambar) on first launch; fast skippable hero on repeat opens.</td></tr>
+          <tr><td><strong>📷 AI Fridge &amp; Dish Scan</strong></td><td>Scan Tab</td><td>Camera/library photo recognition via Gemini Vision + food guardrails (strips utensils/non-food) with interactive item review and alternative name chips.</td></tr>
+          <tr><td><strong>✏️ Override Learning</strong></td><td>Scan Review</td><td>Users can rename or remove wrong AI guesses; edits emit <code>scan_correction</code> events for admin review.</td></tr>
+          <tr><td><strong>⏰ Next-Day Expiry Alerts</strong></td><td>Alerts &amp; Local Push</td><td>9:00 AM local notification the day after expiry deep-links to <strong>Alerts → Move to To Buy</strong>; daily cron purges expired stock the following day.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>2. Meal Planning, Recipes &amp; Smart Converter</h2>
+      <p class="lead">Offline-ready Sourashtra &amp; Madurai meal planning with per-step appliance adaptation and unit scaling.</p>
+      <table>
+        <thead>
+          <tr><th>Feature</th><th>Location</th><th>How It Works</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>📅 7-Day Meal Planner</strong></td><td>Recipes Tab</td><td>Full Sunday–Saturday breakfast, lunch, snack &amp; dinner plan cached offline in <code>AsyncStorage</code>, with Veg / Non-Veg / Both filter and shuffle.</td></tr>
+          <tr><td><strong>🛒 Live To Buy Diff</strong></td><td>Kitchen → To Buy</td><td>Automatically subtracts Fridge &amp; Pantry stock from the 7-day plan ingredients to generate a live shopping list.</td></tr>
+          <tr><td><strong>🍳 Per-Step Utensil Toggles</strong></td><td>Recipe Detail Steps</td><td>Each step displays only relevant chips (e.g. <strong>Food Processor</strong> for chopping; <strong>Wet Grinder / Mixie</strong> for grinding; <strong>Gas / Electric / Instant Pot / Cooker / Rice Cooker / Air Fryer / Microwave</strong> for cooking). Tap any chip to instantly rewrite that step; tap again to revert.</td></tr>
+          <tr><td><strong>🎚️ Slider Recipe Converter</strong></td><td>Recipe → <code>🎚️ Tune</code></td><td>Interactive drag sliders for <strong>Portion Scale</strong> (0.5×–4×), <strong>Water/Liquid %</strong> (50%–150%), <strong>Cook Time/Whistles</strong> (0.5×–2×), and <strong>Air Fryer Temp Offset</strong> (−30°C to +30°C), scaling steps, ingredients, and nutrition weights.</td></tr>
+          <tr><td><strong>🌐 Metric ↔ Imperial Toggle</strong></td><td><code>🎚️ Tune</code> Modal</td><td>One-tap switch between <strong>Metric (°C · g · ml)</strong> and <strong>Imperial (°F · oz · lb)</strong> across recipe instructions, prepped ingredients, and nutrition tables.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>3. Cooking Companion, Multi-Timers &amp; Appliances</h2>
+      <p class="lead">Hands-free kitchen timers that stay running across tabs and alert you via OS notifications.</p>
+      <table>
+        <thead>
+          <tr><th>Feature</th><th>Location</th><th>How It Works</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>🏡 My Kitchen Appliances</strong></td><td>Account Tab</td><td>10 mix-and-match appliances with 3 quick presets (<strong>Madurai Classic</strong>, <strong>Hybrid Mix</strong>, <strong>Metro Kitchen</strong>) synced to <code>users.appliances</code>; owned items show a <code>✓</code> badge on recipe step chips.</td></tr>
+          <tr><td><strong>🍲 Cooker Whistle Counter</strong></td><td>Cook Companion</td><td>Manual <code>+1 Whistle</code> tap, shaking cooker animation, target stepper, vibration alarm, keep-awake, and optional local-only mic volume detection (no audio saved/uploaded).</td></tr>
+          <tr><td><strong>⏱️ Concurrent Multi-Timers</strong></td><td>Cook Companion</td><td>Start multiple timers simultaneously (<strong>Instant Pot</strong> 2-stage Cook + Natural Release, <strong>Air Fryer</strong> halfway flip, <strong>Grinder</strong> water check) using wall-clock timestamps.</td></tr>
+          <tr><td><strong>🔔 Global Timer Bar &amp; Push</strong></td><td>Top of All Tabs</td><td>Persistent top bar tracks all running/completed timers across every tab; fires local OS notifications (foreground &amp; background) at halfway and completion.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>4. Accounts, Localization &amp; Admin Portal</h2>
+      <p class="lead">Individual OAuth accounts, bilingual themes, and role-split operational analytics.</p>
+      <table>
+        <thead>
+          <tr><th>Feature</th><th>Location</th><th>How It Works</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>🔐 Apple &amp; Google Sign-In</strong></td><td>Account Tab</td><td>Individual OAuth accounts with HMAC-SHA256 sessions, <code>sessionVersion</code> revocation, household size, spice level, and non-invasive sign-in nudges for guests.</td></tr>
+          <tr><td><strong>🎨 Themes &amp; Language</strong></td><td>Header &amp; Account</td><td>Switch between <strong>English</strong> and <strong>Tamil (<code>த</code>)</strong>, and toggle <strong>Classic 3D</strong> ↔ <strong>Madurai Comedy</strong> themes; persistent bottom bar on all tabs including Account.</td></tr>
+          <tr><td><strong>📢 In-App Store Update Prompt</strong></td><td>Kitchen Tab</td><td>Checks <code>/api/version</code> and shows a dismissible 24h banner when a newer binary (e.g. <code>1.26.0</code>) is available on App Store or Google Play.</td></tr>
+          <tr><td><strong>🛡️ Role-Split Admin Portal</strong></td><td>Admin Tab (Admin Role)</td><td>DAU/WAU/MAU, Top Recipes, Top AI Scan Corrections, Feedback triage, Force Sign-Out/Block, 0.5s Refresh spinner, and Activity split into <strong>👤 Users</strong>, <strong>🕵️ Anon</strong>, and <strong>🛡️ Admin</strong>.</td></tr>
+        </tbody>
+      </table>
     </section>
 
     <div class="pager">
@@ -67,6 +85,6 @@
     </div>
     <footer>Sourashtra Chef · Confluence Architecture Wiki</footer>
   </main>
-  <script type="module" src="wiki-shell.js"></script>
+  <script type="module" src="wiki-shell.js?v=2"></script>
 </body>
 </html>
