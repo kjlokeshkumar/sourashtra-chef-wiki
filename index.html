@@ -97,8 +97,8 @@
     .main {
       flex: 1;
       min-width: 0;
-      padding: 36px 40px 64px;
-      max-width: 1040px;
+      width: 100%;
+      padding: 32px 40px 64px;
     }
     .hero {
       background: linear-gradient(145deg, #122029, #101820);
@@ -225,10 +225,11 @@
     .mermaid {
       display: flex;
       justify-content: center;
-      min-width: 680px;
+      width: 100%;
     }
     .mermaid svg {
-      max-width: 100%;
+      width: 100% !important;
+      min-width: 680px;
       height: auto;
       font-family: "Inter", sans-serif !important;
     }
@@ -342,6 +343,15 @@
     .mini-card h3 { margin: 0 0 6px; font-size: 0.98rem; color: var(--accent); }
     .mini-card p { margin: 0; font-size: 0.86rem; color: var(--muted); }
 
+    .stack-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(440px, 1fr));
+      gap: 22px;
+      margin-bottom: 24px;
+    }
+    .stack-grid section {
+      margin-bottom: 0;
+    }
     footer {
       text-align: center;
       color: var(--muted);
@@ -467,49 +477,45 @@ flowchart TB
       </div>
     </section>
 
-    <section id="tech-stack">
-      <h2>2. Tech Stack</h2>
-      <p class="lead">Core frameworks, libraries, and native capabilities powering the application.</p>
-      <table>
-        <thead>
-          <tr><th>Layer</th><th>Technology</th><th>Purpose</th></tr>
-        </thead>
-        <tbody>
-          <tr><td><strong>Mobile App</strong></td><td>Expo (React Native), React, TypeScript</td><td>Cross-platform iOS &amp; Android application</td></tr>
-          <tr><td><strong>Navigation &amp; UI</strong></td><td>Expo Router, Reanimated, AsyncStorage, Google Fonts</td><td>Tab navigation, custom themes, offline cache, animations</td></tr>
-          <tr><td><strong>Device Capabilities</strong></td><td>Camera/photo picker, Apple &amp; Google Sign-In, local notifications, on-device audio metering, OTA updates</td><td>Kitchen scanning, authentication, expiry reminders, cooker whistle counter</td></tr>
-          <tr><td><strong>Backend &amp; Web</strong></td><td>Next.js (App Router), React, TypeScript</td><td>Serverless REST APIs, landing page, legal &amp; admin portals</td></tr>
-          <tr><td><strong>Database</strong></td><td>Serverless PostgreSQL</td><td>Users, inventory, dish preferences, and indexed event telemetry</td></tr>
-          <tr><td><strong>AI / Vision</strong></td><td>Google Gemini Vision</td><td>Fridge &amp; pantry photo recognition and ingredient matching</td></tr>
-          <tr><td><strong>Auth &amp; Security</strong></td><td>OAuth (Google / Apple) + HMAC-SHA256 signed sessions</td><td>Individual sign-in, session revocation, role-based admin access</td></tr>
-          <tr><td><strong>Testing</strong></td><td>Node Test Runner + TypeScript strict checks</td><td>Automated unit/integration tests and compile-time safety</td></tr>
-        </tbody>
-      </table>
-      <div class="aws-callout">
-        <strong>Architecture Note:</strong> Both iOS and Android clients share one stateless serverless API tier with row-level tenant isolation and automatic daily stale-inventory cleanup.
-      </div>
-    </section>
+    <div class="stack-grid">
+      <section id="tech-stack">
+        <h2>2. Tech Stack</h2>
+        <p class="lead">Core frameworks, libraries, and native capabilities powering the application.</p>
+        <table>
+          <thead>
+            <tr><th>Layer</th><th>Technology</th><th>Purpose</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Mobile App</strong></td><td>Expo (React Native), React, TypeScript</td><td>Cross-platform iOS &amp; Android application</td></tr>
+            <tr><td><strong>Navigation &amp; UI</strong></td><td>Expo Router, Reanimated, AsyncStorage, Google Fonts</td><td>Tab navigation, custom themes, offline cache, animations</td></tr>
+            <tr><td><strong>Device Capabilities</strong></td><td>Camera/photo picker, Apple &amp; Google Sign-In, local notifications, on-device audio metering, OTA updates</td><td>Kitchen scanning, authentication, expiry reminders, cooker whistle counter</td></tr>
+            <tr><td><strong>Backend &amp; Web</strong></td><td>Next.js (App Router), React, TypeScript</td><td>Serverless REST APIs, landing page, legal &amp; admin portals</td></tr>
+            <tr><td><strong>Database</strong></td><td>Serverless PostgreSQL</td><td>Users, inventory, dish preferences, and indexed event telemetry</td></tr>
+            <tr><td><strong>AI / Vision</strong></td><td>Google Gemini Vision</td><td>Fridge &amp; pantry photo recognition and ingredient matching</td></tr>
+            <tr><td><strong>Auth &amp; Security</strong></td><td>OAuth (Google / Apple) + HMAC-SHA256 signed sessions</td><td>Individual sign-in, session revocation, role-based admin access</td></tr>
+            <tr><td><strong>Testing</strong></td><td>Node Test Runner + TypeScript strict checks</td><td>Automated unit/integration tests and compile-time safety</td></tr>
+          </tbody>
+        </table>
+      </section>
 
-    <section id="infra-stack">
-      <h2>3. Infra &amp; Release Stack</h2>
-      <p class="lead">Managed cloud infrastructure for zero-ops scaling, automated builds, and instant OTA rollouts.</p>
-      <table>
-        <thead>
-          <tr><th>Component</th><th>Service / Platform</th><th>Role</th></tr>
-        </thead>
-        <tbody>
-          <tr><td><strong>Source Control</strong></td><td>Private Git Repository</td><td>Monorepo for backend APIs and mobile app</td></tr>
-          <tr><td><strong>Web &amp; API Hosting</strong></td><td>Serverless Cloud Hosting + Daily Cron</td><td>Auto-deploys backend APIs and scheduled stale-data cleanup</td></tr>
-          <tr><td><strong>Managed Database</strong></td><td>Managed Serverless Postgres</td><td>Cloud database hosting</td></tr>
-          <tr><td><strong>Mobile Cloud Builds</strong></td><td>Expo EAS Build</td><td>Cloud Linux/macOS runners producing signed Android <code>.aab</code> &amp; iOS <code>.ipa</code></td></tr>
-          <tr><td><strong>Mobile OTA Updates</strong></td><td>Expo EAS Update</td><td>Instant JS &amp; asset updates pushed directly to installed apps</td></tr>
-          <tr><td><strong>App Distribution</strong></td><td>Google Play Console &amp; Apple App Store Connect</td><td>Store releases, TestFlight, and app signing</td></tr>
-        </tbody>
-      </table>
-      <div class="aws-callout">
-        <strong>Architecture Note:</strong> Both iOS and Android clients share one stateless serverless API tier with row-level tenant isolation and automatic daily stale-inventory cleanup.
-      </div>
-    </section>
+      <section id="infra-stack">
+        <h2>3. Infra &amp; Release Stack</h2>
+        <p class="lead">Managed cloud infrastructure for zero-ops scaling, automated builds, and instant OTA rollouts.</p>
+        <table>
+          <thead>
+            <tr><th>Component</th><th>Service / Platform</th><th>Role</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Source Control</strong></td><td>Private Git Repository</td><td>Monorepo for backend APIs and mobile app</td></tr>
+            <tr><td><strong>Web &amp; API Hosting</strong></td><td>Serverless Cloud Hosting + Daily Cron</td><td>Auto-deploys backend APIs and scheduled stale-data cleanup</td></tr>
+            <tr><td><strong>Managed Database</strong></td><td>Managed Serverless Postgres</td><td>Cloud database hosting</td></tr>
+            <tr><td><strong>Mobile Cloud Builds</strong></td><td>Expo EAS Build</td><td>Cloud Linux/macOS runners producing signed Android <code>.aab</code> &amp; iOS <code>.ipa</code></td></tr>
+            <tr><td><strong>Mobile OTA Updates</strong></td><td>Expo EAS Update</td><td>Instant JS &amp; asset updates pushed directly to installed apps</td></tr>
+            <tr><td><strong>App Distribution</strong></td><td>Google Play Console &amp; Apple App Store Connect</td><td>Store releases, TestFlight, and app signing</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
 
     <section id="security">
       <h2>4. Security &amp; Trust Boundaries</h2>
