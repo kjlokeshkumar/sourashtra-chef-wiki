@@ -87,33 +87,49 @@ flowchart LR
     </section>
 
     <section>
-      <h2>4. Multi-Appliance Cook Companion &amp; Utensil Switcher</h2>
-      <p class="lead">Adapts traditional Sourashtra recipes between Madurai Classic cookware and Metro kitchen appliances with synchronized timers.</p>
+      <h2>4. Per-Step Utensil Adaptation, Converter &amp; Multi-Timer Companion</h2>
+      <p class="lead">Adapts individual recipe steps across Madurai Classic, Hybrid Mix, and Metro appliances with live measurement scaling and persistent multi-timer notifications.</p>
       <div class="diagram-box">
         <div class="diagram-toolbar">
-          <span class="live-pill"><span class="live-dot"></span> Utensil Adaptation Flow</span>
+          <span class="live-pill"><span class="live-dot"></span> Utensil &amp; Multi-Timer Flow</span>
         </div>
         <div class="mermaid">
 flowchart LR
-    Profile["My Kitchen Appliances\n(Madurai Classic / Metro Presets)"] --> Switcher["Recipe Utensil Switcher\n(Cooker · Instant Pot · Air Fryer · Microwave · Grinder)"]
-    Switcher --> Adapter["Culinary Adapter Engine\n(Water Ratios · Cook Time · Temp)"]
-    Adapter --> Companion["Active Cook Companion\n(Whistle Counter · 2-Stage IP Timer · Flip Alert)"]
-    Companion --> Telemetry["user_events\n(appliances_updated · utensil_switched · cook_companion_completed)"]
+    Profile["My Kitchen Appliances\n(Madurai Classic · Hybrid Mix · Metro Kitchen\n10 Devices incl. Gas Stove &amp; Food Processor)"] --> StepChips["Per-Step Contextual Toggles\n(Chop · Grind · Temper · Pressure · Fry)"]
+    Tune["Tune Slider Modal\n(Portions · Water % · Time · Metric/Imperial)"] --> Adapter["Culinary Adapter Engine\n(Instant Step &amp; Nutrition Scaling)"]
+    StepChips --> Adapter
+    Adapter --> Bar["Global Persistent Timer Bar\n(Concurrent Wall-Clock Timers Across Tabs)"]
+    Bar --> Notif["Local App Notifications\n(Halfway Flip · Natural Release · Done)"]
         </div>
       </div>
     </section>
 
     <section>
-      <h2>5. Future Roadmap: Phased Smart Kitchen &amp; IoT Integration</h2>
-      <p class="lead">Pragmatic 3-phase rollout from zero-hardware guided timers to Matter &amp; Smart Plug automation.</p>
+      <h2>5. Admin Analytics &amp; Role-Split Telemetry</h2>
+      <p class="lead">Real-time operational visibility with separated User, Anonymous, and Admin event streams.</p>
       <table>
         <thead>
-          <tr><th>Phase</th><th>Scope</th><th>Supported Devices &amp; Capabilities</th></tr>
+          <tr><th>Capability</th><th>Implementation</th><th>Details</th></tr>
         </thead>
         <tbody>
-          <tr><td><strong>Phase 1 (Live)</strong></td><td>Zero-Hardware Smart Companion</td><td>Works with 100% of manual &amp; digital appliances: Cooker Whistle Counter, Instant Pot 2-stage Natural Release timer, Air Fryer/Microwave mid-cook flip alerts, Wet Grinder/Mixie prep timers.</td></tr>
-          <tr><td><strong>Phase 2 (Planned)</strong></td><td>Wearables &amp; Voice Shortcuts</td><td>Apple Watch / Wear OS haptic alerts and Siri / Google Assistant voice triggers (<em>&ldquo;Start Instant Pot 10-min release timer&rdquo;</em>).</td></tr>
-          <tr><td><strong>Phase 3 (Future IoT)</strong></td><td>Matter, SmartThings &amp; Smart Plugs</td><td>Wi-Fi Smart Plug power-drop detection &amp; auto-shutoff for legacy rice/slow cookers, plus Matter / SmartThings / ThinQ preheat &amp; timer push for smart ovens and air fryers.</td></tr>
+          <tr><td><strong>Role-Split Activity Feed</strong></td><td><code>/api/admin</code> + Mobile Admin Tab</td><td>Separates <strong>👤 Users</strong>, <strong>🕵️ Anonymous</strong>, and <strong>🛡️ Admin</strong> events via <code>userRole</code> so admin testing never pollutes user metrics.</td></tr>
+          <tr><td><strong>Visual Refresh &amp; Moderation</strong></td><td>Force Sign-Out · Block · Purge</td><td>Explicit 0.5s refresh spinner, per-user session revocation (<code>sessionVersion</code>), and one-tap stale inventory purge.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>6. Future Roadmap &amp; Product Backlog</h2>
+      <p class="lead">Pragmatic rollout for localization and smart kitchen IoT automation.</p>
+      <table>
+        <thead>
+          <tr><th>Item / Phase</th><th>Scope</th><th>Capabilities</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Backlog: 3-Language Matrix</strong></td><td>English · Tamil · Sourashtra (English Script)</td><td>Canonical 3-column dictionary eliminating mixed-language labels across UI, ingredients, and recipes, with native-speaker transliteration review.</td></tr>
+          <tr><td><strong>IoT Phase 1 (Live)</strong></td><td>Zero-Hardware Smart Companion</td><td>Per-step appliance toggles, Cooker Whistle Counter, Instant Pot 2-stage Natural Release timer, Air Fryer/Microwave flip alerts, and persistent multi-timer notifications.</td></tr>
+          <tr><td><strong>IoT Phase 2 (Planned)</strong></td><td>Wearables &amp; Voice Shortcuts</td><td>Apple Watch / Wear OS haptic alerts and Siri / Google Assistant timer triggers (<em>&ldquo;Start Instant Pot 10-min release timer&rdquo;</em>).</td></tr>
+          <tr><td><strong>IoT Phase 3 (Future)</strong></td><td>Matter, SmartThings &amp; Smart Plugs</td><td>Wi-Fi Smart Plug power-drop detection &amp; auto-shutoff for legacy rice/slow cookers, plus Matter / SmartThings / ThinQ preheat &amp; timer push.</td></tr>
         </tbody>
       </table>
     </section>
