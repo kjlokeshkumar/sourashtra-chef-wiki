@@ -146,10 +146,16 @@
       margin-bottom: 28px;
     }
     .kpi-card {
-      background: var(--surface);
+      background: linear-gradient(180deg, var(--surface), var(--surface-2));
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 16px 18px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+    .kpi-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(45, 212, 191, 0.45);
     }
     .kpi-label { font-size: 0.76rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
     .kpi-val { font-size: 1.35rem; font-weight: 700; color: var(--accent); margin-top: 4px; }
@@ -161,6 +167,7 @@
       border-radius: 16px;
       padding: 26px 28px;
       margin-bottom: 24px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
     }
     section h2 {
       margin: 0 0 8px;
@@ -172,14 +179,106 @@
     }
     section p.lead { margin: 0 0 18px; color: var(--muted); font-size: 0.94rem; }
     .diagram-box {
-      background: #0d141a;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 18px;
+      background: linear-gradient(180deg, #0b131b, #0e1721);
+      border: 1px solid rgba(45, 212, 191, 0.24);
+      border-radius: 14px;
+      padding: 22px 18px;
       overflow-x: auto;
-      margin-top: 12px;
+      margin-top: 14px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      position: relative;
     }
-    .mermaid { display: flex; justify-content: center; }
+    .diagram-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(45, 212, 191, 0.12);
+      color: var(--accent);
+      font-weight: 600;
+      border: 1px solid rgba(45, 212, 191, 0.3);
+    }
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+      animation: pulseDot 1.8s ease-in-out infinite;
+    }
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.45); opacity: 0.55; }
+    }
+    @keyframes flowDash {
+      to { stroke-dashoffset: -28; }
+    }
+    .mermaid {
+      display: flex;
+      justify-content: center;
+      min-width: 680px;
+    }
+    .mermaid svg {
+      max-width: 100%;
+      height: auto;
+      font-family: "Inter", sans-serif !important;
+    }
+    /* Elevated AWS-style nodes & animated flowing connectors */
+    .mermaid .node rect,
+    .mermaid .node polygon,
+    .mermaid .node circle,
+    .mermaid .actor {
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.55));
+      stroke-width: 1.8px !important;
+    }
+    .mermaid .cluster rect {
+      fill: rgba(23, 35, 44, 0.55) !important;
+      stroke: rgba(148, 163, 184, 0.28) !important;
+      rx: 12px !important;
+      ry: 12px !important;
+    }
+    .mermaid .flowchart-link,
+    .mermaid .edgePath path,
+    .mermaid .messageLine0,
+    .mermaid .messageLine1 {
+      stroke: #38bdf8 !important;
+      stroke-width: 2.2px !important;
+      stroke-dasharray: 8 6 !important;
+      animation: flowDash 1.1s linear infinite;
+    }
+    .mermaid .edgeLabel rect {
+      fill: #0f172a !important;
+      opacity: 0.95 !important;
+      rx: 6px !important;
+    }
+    .mermaid .edgeLabel span,
+    .mermaid .nodeLabel,
+    .mermaid .label,
+    .mermaid text {
+      font-size: 15px !important;
+      font-weight: 500 !important;
+      fill: #f8fafc !important;
+      color: #f8fafc !important;
+    }
+    .aws-callout {
+      margin-top: 14px;
+      padding: 13px 16px;
+      border-radius: 10px;
+      border-left: 4px solid var(--accent);
+      background: rgba(45, 212, 191, 0.08);
+      font-size: 0.88rem;
+      color: #cbd5e1;
+    }
+    .aws-callout strong { color: var(--accent); }
 
     table {
       width: 100%;
@@ -324,6 +423,10 @@
         backed by managed PostgreSQL, Gemini Vision, and dual-channel delivery (Store Binaries + Instant OTA).
       </p>
       <div class="diagram-box">
+        <div class="diagram-toolbar">
+          <span class="live-pill"><span class="live-dot"></span> Live Data &amp; Control Flow</span>
+          <span>Scroll horizontally if needed on narrow screens</span>
+        </div>
         <div class="mermaid">
 flowchart TB
     subgraph Clients["Mobile Clients (iOS & Android · v1.26.0)"]
@@ -359,6 +462,9 @@ flowchart TB
     EAS -->|"Signed .ipa / .aab"| Stores
         </div>
       </div>
+      <div class="aws-callout">
+        <strong>Architecture Note:</strong> Both iOS and Android clients share one stateless serverless API tier with row-level tenant isolation and automatic daily stale-inventory cleanup.
+      </div>
     </section>
 
     <section id="tech-stack">
@@ -379,6 +485,9 @@ flowchart TB
           <tr><td><strong>Testing</strong></td><td>Node Test Runner + TypeScript strict checks</td><td>Automated unit/integration tests and compile-time safety</td></tr>
         </tbody>
       </table>
+      <div class="aws-callout">
+        <strong>Architecture Note:</strong> Both iOS and Android clients share one stateless serverless API tier with row-level tenant isolation and automatic daily stale-inventory cleanup.
+      </div>
     </section>
 
     <section id="infra-stack">
@@ -397,12 +506,19 @@ flowchart TB
           <tr><td><strong>App Distribution</strong></td><td>Google Play Console &amp; Apple App Store Connect</td><td>Store releases, TestFlight, and app signing</td></tr>
         </tbody>
       </table>
+      <div class="aws-callout">
+        <strong>Architecture Note:</strong> Both iOS and Android clients share one stateless serverless API tier with row-level tenant isolation and automatic daily stale-inventory cleanup.
+      </div>
     </section>
 
     <section id="security">
       <h2>4. Security &amp; Trust Boundaries</h2>
       <p class="lead">Defense-in-depth across device permissions, stateless/stateful session checks, and AI output filtering.</p>
       <div class="diagram-box">
+        <div class="diagram-toolbar">
+          <span class="live-pill"><span class="live-dot"></span> Live Data &amp; Control Flow</span>
+          <span>Scroll horizontally if needed on narrow screens</span>
+        </div>
         <div class="mermaid">
 flowchart LR
     Device["1. Device Perimeter\nCamera / Local Mic (No Audio Saved)\nLocal Notifications Only"]
@@ -422,6 +538,9 @@ flowchart LR
           <h3>Privacy-First Cooker Listener</h3>
           <p>Whistle detection is manual-first by default. Opt-in microphone mode measures live dB volume in memory only — no audio is ever recorded or uploaded.</p>
         </div>
+      </div>
+      <div class="aws-callout">
+        <strong>Architecture Note:</strong> Both iOS and Android clients share one stateless serverless API tier with row-level tenant isolation and automatic daily stale-inventory cleanup.
       </div>
     </section>
 
@@ -490,6 +609,9 @@ flowchart LR
           </div>
         </div>
       </div>
+      <div class="aws-callout">
+        <strong>Architecture Note:</strong> Both iOS and Android clients share one stateless serverless API tier with row-level tenant isolation and automatic daily stale-inventory cleanup.
+      </div>
     </section>
 
     <section id="data-model">
@@ -506,12 +628,19 @@ flowchart LR
           <tr><td><code>user_events</code></td><td>Searchable, future-proof analytics</td><td>Fixed universal indexed columns (<code>eventType</code>, <code>screen</code>, <code>targetId</code>, <code>sessionId</code>, <code>anonymousId</code>, <code>durationMs</code>) + GIN-indexed <code>metadata JSONB</code></td></tr>
         </tbody>
       </table>
+      <div class="aws-callout">
+        <strong>Architecture Note:</strong> Both iOS and Android clients share one stateless serverless API tier with row-level tenant isolation and automatic daily stale-inventory cleanup.
+      </div>
     </section>
 
     <section id="release-pipeline">
       <h2>7. Dual-Channel Release Pipeline</h2>
       <p class="lead">Fast JS/UI iteration via EAS OTA updates, and full native releases via EAS Cloud Build.</p>
       <div class="diagram-box">
+        <div class="diagram-toolbar">
+          <span class="live-pill"><span class="live-dot"></span> Live Data &amp; Control Flow</span>
+          <span>Scroll horizontally if needed on narrow screens</span>
+        </div>
         <div class="mermaid">
 flowchart LR
     Code["Git Push (Private Repo)"] --> Vercel["Serverless API Auto-Deploy"]
@@ -521,6 +650,9 @@ flowchart LR
     CloudBuild --> Play["Google Play Console"]
     CloudBuild --> AppStore["Apple App Store Connect"]
         </div>
+      </div>
+      <div class="aws-callout">
+        <strong>Architecture Note:</strong> Both iOS and Android clients share one stateless serverless API tier with row-level tenant isolation and automatic daily stale-inventory cleanup.
       </div>
     </section>
 
@@ -532,13 +664,34 @@ flowchart LR
     mermaid.initialize({
       startOnLoad: true,
       theme: 'dark',
+      flowchart: {
+        nodeSpacing: 55,
+        rankSpacing: 68,
+        padding: 18,
+        curve: 'basis',
+        useMaxWidth: false
+      },
+      sequence: {
+        actorMargin: 60,
+        messageMargin: 42,
+        boxMargin: 12,
+        useMaxWidth: false
+      },
       themeVariables: {
+        fontSize: '16px',
         primaryColor: '#17232c',
-        primaryTextColor: '#e6edf3',
+        primaryTextColor: '#f8fafc',
         primaryBorderColor: '#2dd4bf',
-        lineColor: '#64748b',
+        lineColor: '#38bdf8',
         secondaryColor: '#121b22',
-        tertiaryColor: '#0b1116'
+        tertiaryColor: '#0b1116',
+        actorBkg: '#17232c',
+        actorBorder: '#2dd4bf',
+        actorTextColor: '#f8fafc',
+        signalColor: '#38bdf8',
+        signalTextColor: '#f8fafc',
+        noteBkgColor: '#1e293b',
+        noteTextColor: '#f8fafc'
       }
     });
   </script>
