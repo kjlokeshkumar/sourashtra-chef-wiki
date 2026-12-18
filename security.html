@@ -45,7 +45,7 @@ flowchart LR
 
     <section>
       <h2>Neon Serverless Postgres Data Model</h2>
-      <p class="lead">Lean relational tables paired with a hybrid universal-column + GIN-indexed JSONB event store.</p>
+      <p class="lead">Lean relational tables paired with a hybrid universal-column + Generalized Inverted Index (GIN) JSONB event store.</p>
       <table>
         <thead>
           <tr><th>Entity</th><th>Purpose</th><th>Key Design Highlights</th></tr>
@@ -54,9 +54,12 @@ flowchart LR
           <tr><td><code>users</code></td><td>Accounts, roles &amp; preferences</td><td>Stores OAuth identity, <code>role</code>, <code>sessionVersion</code>, <code>householdSize</code>, <code>spiceLevel</code>, <code>appliances</code> (JSONB), <code>totalScans</code>, <code>lastActiveAt</code> (legacy <code>profiles</code> proxied cleanly)</td></tr>
           <tr><td><code>inventory</code></td><td>Per-user Fridge &amp; Pantry stock</td><td>Row-scoped by <code>userId</code> with <code>expirationDate</code>, storage category, and automatic next-day stale cleanup</td></tr>
           <tr><td><code>user_dish_feedback</code></td><td>Recipe likes, favorites &amp; cook counts</td><td>Unique <code>(userId, dishSlug)</code> tracking <code>reaction</code>, <code>isFavorite</code>, <code>cookedCount</code></td></tr>
-          <tr><td><code>user_events</code></td><td>Searchable, future-proof analytics</td><td>Fixed universal indexed columns (<code>eventType</code>, <code>screen</code>, <code>targetId</code>, <code>sessionId</code>, <code>anonymousId</code>, <code>durationMs</code>) + GIN-indexed <code>metadata JSONB</code></td></tr>
+          <tr><td><code>user_events</code></td><td>Searchable, future-proof analytics</td><td>Fixed universal indexed columns (<code>eventType</code>, <code>screen</code>, <code>targetId</code>, <code>sessionId</code>, <code>anonymousId</code>, <code>durationMs</code>) + <code>metadata JSONB</code> indexed with a <strong>Generalized Inverted Index (GIN)</strong></td></tr>
         </tbody>
       </table>
+      <div class="aws-callout">
+        <strong>Why Generalized Inverted Index (GIN) on <code>metadata JSONB</code>?</strong> Adding a new table column every time a new feature ships doesn&rsquo;t scale, while plain unindexed JSON is slow to search. A PostgreSQL <strong>Generalized Inverted Index (GIN)</strong> indexes every key/value inside <code>metadata</code> (such as <code>{"utensil": "instant_pot"}</code> or <code>{"aiGuess": "tomato"}</code>) so ad-hoc queries stay fast without schema migrations, while fixed columns handle sorting and filtering by action, screen, or duration.
+      </div>
     </section>
 
     <div class="pager">
