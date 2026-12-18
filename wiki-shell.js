@@ -1,7 +1,8 @@
 import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
 
 const NAV_ITEMS = [
-  { href: 'index.html', icon: '🏠', label: 'Overview & Features' },
+  { href: 'index.html', icon: '🏠', label: 'System Overview' },
+  { href: 'features.html', icon: '✨', label: 'Product Features' },
   { href: 'stack.html', icon: '🧱', label: 'Tech & Infra Stack' },
   { href: 'security.html', icon: '🔐', label: 'Security & Data Model' },
   { href: 'workflows.html', icon: '⚡', label: 'Core Workflows' },
