@@ -86,6 +86,38 @@ flowchart LR
       </div>
     </section>
 
+    <section>
+      <h2>4. Multi-Appliance Cook Companion &amp; Utensil Switcher</h2>
+      <p class="lead">Adapts traditional Sourashtra recipes between Madurai Classic cookware and Metro kitchen appliances with synchronized timers.</p>
+      <div class="diagram-box">
+        <div class="diagram-toolbar">
+          <span class="live-pill"><span class="live-dot"></span> Utensil Adaptation Flow</span>
+        </div>
+        <div class="mermaid">
+flowchart LR
+    Profile["My Kitchen Appliances\n(Madurai Classic / Metro Presets)"] --> Switcher["Recipe Utensil Switcher\n(Cooker · Instant Pot · Air Fryer · Microwave · Grinder)"]
+    Switcher --> Adapter["Culinary Adapter Engine\n(Water Ratios · Cook Time · Temp)"]
+    Adapter --> Companion["Active Cook Companion\n(Whistle Counter · 2-Stage IP Timer · Flip Alert)"]
+    Companion --> Telemetry["user_events\n(appliances_updated · utensil_switched · cook_companion_completed)"]
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>5. Future Roadmap: Phased Smart Kitchen &amp; IoT Integration</h2>
+      <p class="lead">Pragmatic 3-phase rollout from zero-hardware guided timers to Matter &amp; Smart Plug automation.</p>
+      <table>
+        <thead>
+          <tr><th>Phase</th><th>Scope</th><th>Supported Devices &amp; Capabilities</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Phase 1 (Live)</strong></td><td>Zero-Hardware Smart Companion</td><td>Works with 100% of manual &amp; digital appliances: Cooker Whistle Counter, Instant Pot 2-stage Natural Release timer, Air Fryer/Microwave mid-cook flip alerts, Wet Grinder/Mixie prep timers.</td></tr>
+          <tr><td><strong>Phase 2 (Planned)</strong></td><td>Wearables &amp; Voice Shortcuts</td><td>Apple Watch / Wear OS haptic alerts and Siri / Google Assistant voice triggers (<em>&ldquo;Start Instant Pot 10-min release timer&rdquo;</em>).</td></tr>
+          <tr><td><strong>Phase 3 (Future IoT)</strong></td><td>Matter, SmartThings &amp; Smart Plugs</td><td>Wi-Fi Smart Plug power-drop detection &amp; auto-shutoff for legacy rice/slow cookers, plus Matter / SmartThings / ThinQ preheat &amp; timer push for smart ovens and air fryers.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
     <div class="pager">
       <a href="security.html">← Security &amp; Data Model</a>
       <a href="release.html">Next: CI/CD &amp; OTA Pipeline →</a>
