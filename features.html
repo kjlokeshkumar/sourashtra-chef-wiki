@@ -16,16 +16,16 @@
 
     <section>
       <h2>1. Kitchen Inventory, AI Scan &amp; Expiry</h2>
-      <p class="lead">Smart fridge/pantry tracking with AI vision recognition and automated freshness reminders.</p>
+      <p class="lead">Smart fridge/pantry tracking with AI vision recognition and automated freshness alerts.</p>
       <table>
         <thead>
-          <tr><th>Feature</th><th>Location</th><th>How It Works</th></tr>
+          <tr><th>Feature</th><th>Screen</th><th>Controls / Trigger</th><th>Smart Behavior</th><th>Storage / Sync</th></tr>
         </thead>
         <tbody>
-          <tr><td><strong>🍛 Cultural Welcome Hero</strong></td><td>App Launch</td><td>3-slide animated culinary showcase (simmering kadai, banana leaf Virundhu, crispy dosa &amp; sambar) on first launch; fast skippable hero on repeat opens.</td></tr>
-          <tr><td><strong>📷 AI Fridge &amp; Dish Scan</strong></td><td>Scan Tab</td><td>Camera/library photo recognition via Gemini Vision + food guardrails (strips utensils/non-food) with interactive item review and alternative name chips.</td></tr>
-          <tr><td><strong>✏️ Override Learning</strong></td><td>Scan Review</td><td>Users can rename or remove wrong AI guesses; edits emit <code>scan_correction</code> events for admin review.</td></tr>
-          <tr><td><strong>⏰ Next-Day Expiry Alerts</strong></td><td>Alerts &amp; Local Push</td><td>9:00 AM local notification the day after expiry deep-links to <strong>Alerts → Move to To Buy</strong>; daily cron purges expired stock the following day.</td></tr>
+          <tr><td><strong>🍛 Cultural Welcome Hero</strong></td><td>App Launch</td><td>3-slide carousel + Skip</td><td>Full culinary showcase on 1st open; fast skippable on repeat</td><td><code>AsyncStorage</code> flag</td></tr>
+          <tr><td><strong>📷 AI Fridge &amp; Dish Scan</strong></td><td>Scan Tab</td><td>Camera or Photo Library</td><td>Gemini Vision + food guardrails strip utensils &amp; non-food</td><td><code>POST /api/analyze-image</code></td></tr>
+          <tr><td><strong>✏️ Scan Override Learning</strong></td><td>Scan Review</td><td>Alt chips, rename, remove</td><td>Captures user fixes to improve future AI dish/item guesses</td><td><code>scan_correction</code> event</td></tr>
+          <tr><td><strong>⏰ Next-Day Expiry Alerts</strong></td><td>Alerts &amp; Push</td><td>9:00 AM day after expiry</td><td>Deep-links to <strong>Move to To Buy</strong> before daily purge cron</td><td>Local OS Notification + DB</td></tr>
         </tbody>
       </table>
     </section>
@@ -35,30 +35,30 @@
       <p class="lead">Offline-ready Sourashtra &amp; Madurai meal planning with per-step appliance adaptation and unit scaling.</p>
       <table>
         <thead>
-          <tr><th>Feature</th><th>Location</th><th>How It Works</th></tr>
+          <tr><th>Feature</th><th>Screen</th><th>Controls / Trigger</th><th>Smart Behavior</th><th>Storage / Sync</th></tr>
         </thead>
         <tbody>
-          <tr><td><strong>📅 7-Day Meal Planner</strong></td><td>Recipes Tab</td><td>Full Sunday–Saturday breakfast, lunch, snack &amp; dinner plan cached offline in <code>AsyncStorage</code>, with Veg / Non-Veg / Both filter and shuffle.</td></tr>
-          <tr><td><strong>🛒 Smart To Buy Shopping List</strong></td><td>Kitchen → To Buy</td><td>Automatically subtracts Fridge &amp; Pantry stock from the 7-day plan ingredients to generate a live shopping list.</td></tr>
-          <tr><td><strong>🍳 Per-Step Utensil Toggles</strong></td><td>Recipe Detail Steps</td><td>Each step displays only relevant chips (e.g. <strong>Food Processor</strong> for chopping; <strong>Wet Grinder / Mixie</strong> for grinding; <strong>Gas / Electric / Instant Pot / Cooker / Rice Cooker / Air Fryer / Microwave</strong> for cooking). Tap any chip to instantly rewrite that step; tap again to revert.</td></tr>
-          <tr><td><strong>🎚️ Slider Recipe Converter</strong></td><td>Recipe → <code>🎚️ Tune</code></td><td>Interactive drag sliders for <strong>Portion Scale</strong> (0.5×–4×), <strong>Water/Liquid %</strong> (50%–150%), <strong>Cook Time/Whistles</strong> (0.5×–2×), and <strong>Air Fryer Temp Offset</strong> (−30°C to +30°C), scaling steps, ingredients, and nutrition weights.</td></tr>
-          <tr><td><strong>🌐 Metric ↔ Imperial Toggle</strong></td><td><code>🎚️ Tune</code> Modal</td><td>One-tap switch between <strong>Metric (°C · g · ml)</strong> and <strong>Imperial (°F · oz · lb)</strong> across recipe instructions, prepped ingredients, and nutrition tables.</td></tr>
+          <tr><td><strong>📅 7-Day Meal Planner</strong></td><td>Recipes Tab</td><td>Veg / Non-Veg / Both, Shuffle</td><td>Full Sun–Sat breakfast, lunch, snack &amp; dinner combos</td><td><code>GET /api/recipes</code> + Offline</td></tr>
+          <tr><td><strong>🛒 Smart To Buy List</strong></td><td>Kitchen → To Buy</td><td>Auto-calculated</td><td>Subtracts Fridge &amp; Pantry stock from planned 7-day meals</td><td><code>GET /api/shopping-list</code></td></tr>
+          <tr><td><strong>🍳 Per-Step Utensil Toggles</strong></td><td>Recipe Steps</td><td>Tap chip (hold = save gear)</td><td>Shows only relevant tools per step; tap to rewrite step text</td><td><code>utensil_switched</code> event</td></tr>
+          <tr><td><strong>🎚️ Slider Recipe Converter</strong></td><td>Recipe → <code>🎚️ Tune</code></td><td>4 drag sliders + Reset</td><td>Scales Portions (0.5–4×), Water %, Time/Whistles &amp; Temp</td><td><code>conversionSettingsV1</code></td></tr>
+          <tr><td><strong>🌐 Metric ↔ Imperial</strong></td><td><code>🎚️ Tune</code> Modal</td><td>2-way unit pill toggle</td><td>Converts <code>°C / g / ml</code> ↔ <code>°F / oz / lb</code> across steps &amp; nutrition</td><td><code>conversionSettingsV1</code></td></tr>
         </tbody>
       </table>
     </section>
 
     <section>
       <h2>3. Cooking Companion, Multi-Timers &amp; Appliances</h2>
-      <p class="lead">Hands-free kitchen timers that stay running across tabs and alert you via OS notifications.</p>
+      <p class="lead">Hands-free kitchen timers that keep running across tabs and alert you via OS notifications.</p>
       <table>
         <thead>
-          <tr><th>Feature</th><th>Location</th><th>How It Works</th></tr>
+          <tr><th>Feature</th><th>Screen</th><th>Controls / Trigger</th><th>Smart Behavior</th><th>Storage / Sync</th></tr>
         </thead>
         <tbody>
-          <tr><td><strong>🏡 My Kitchen Appliances</strong></td><td>Account Tab</td><td>10 mix-and-match appliances with 3 quick presets (<strong>Madurai Classic</strong>, <strong>Hybrid Mix</strong>, <strong>Metro Kitchen</strong>) synced to <code>users.appliances</code>; owned items show a <code>✓</code> badge on recipe step chips.</td></tr>
-          <tr><td><strong>🍲 Cooker Whistle Counter</strong></td><td>Cook Companion</td><td>Manual <code>+1 Whistle</code> tap, shaking cooker animation, target stepper, vibration alarm, keep-awake, and optional local-only mic volume detection (no audio saved/uploaded).</td></tr>
-          <tr><td><strong>⏱️ Concurrent Multi-Timers</strong></td><td>Cook Companion</td><td>Start multiple timers simultaneously (<strong>Instant Pot</strong> 2-stage Cook + Natural Release, <strong>Air Fryer</strong> halfway flip, <strong>Grinder</strong> water check) using wall-clock timestamps.</td></tr>
-          <tr><td><strong>🔔 Global Timer Bar &amp; Push</strong></td><td>Top of All Tabs</td><td>Persistent top bar tracks all running/completed timers across every tab; fires local OS notifications (foreground &amp; background) at halfway and completion.</td></tr>
+          <tr><td><strong>🏡 My Kitchen Appliances</strong></td><td>Account Tab</td><td>3 presets + 10 device tiles</td><td>Madurai Classic, Hybrid Mix, Metro; adds <code>✓</code> on owned step chips</td><td><code>users.appliances</code> JSONB</td></tr>
+          <tr><td><strong>🍲 Cooker Whistle Counter</strong></td><td>Cook Companion</td><td><code>+1 Whistle</code> or opt-in mic</td><td>Shaking cooker, target alarm, local-only audio metering</td><td><code>cooker_whistle_completed</code></td></tr>
+          <tr><td><strong>⏱️ Concurrent Multi-Timers</strong></td><td>Cook Companion</td><td><code>+ Start Timer</code> per dish</td><td>Runs Instant Pot (2-stage), Air Fryer &amp; Grinder simultaneously</td><td>Wall-clock <code>endsAt</code> store</td></tr>
+          <tr><td><strong>🔔 Global Timer Bar &amp; Push</strong></td><td>Top of All Tabs</td><td>Persistent top pill bar</td><td>Stays live across tab switches; fires halfway &amp; done push</td><td><code>expo-notifications</code></td></tr>
         </tbody>
       </table>
     </section>
@@ -68,13 +68,13 @@
       <p class="lead">Individual OAuth accounts, bilingual themes, and role-split operational analytics.</p>
       <table>
         <thead>
-          <tr><th>Feature</th><th>Location</th><th>How It Works</th></tr>
+          <tr><th>Feature</th><th>Screen</th><th>Controls / Trigger</th><th>Smart Behavior</th><th>Storage / Sync</th></tr>
         </thead>
         <tbody>
-          <tr><td><strong>🔐 Apple &amp; Google Sign-In</strong></td><td>Account Tab</td><td>Individual OAuth accounts with HMAC-SHA256 sessions, <code>sessionVersion</code> revocation, household size, spice level, and non-invasive sign-in nudges for guests.</td></tr>
-          <tr><td><strong>🎨 Themes &amp; Language</strong></td><td>Header &amp; Account</td><td>Switch between <strong>English</strong> and <strong>Tamil (<code>த</code>)</strong>, and toggle <strong>Classic 3D</strong> ↔ <strong>Madurai Comedy</strong> themes; persistent bottom bar on all tabs including Account.</td></tr>
-          <tr><td><strong>📢 In-App Store Update Prompt</strong></td><td>Kitchen Tab</td><td>Checks <code>/api/version</code> and shows a dismissible 24h banner when a newer binary (e.g. <code>1.26.0</code>) is available on App Store or Google Play.</td></tr>
-          <tr><td><strong>🛡️ Role-Split Admin Portal</strong></td><td>Admin Tab (Admin Role)</td><td>DAU/WAU/MAU, Top Recipes, Top AI Scan Corrections, Feedback triage, Force Sign-Out/Block, 0.5s Refresh spinner, and Activity split into <strong>👤 Users</strong>, <strong>🕵️ Anon</strong>, and <strong>🛡️ Admin</strong>.</td></tr>
+          <tr><td><strong>🔐 Apple &amp; Google Sign-In</strong></td><td>Account Tab</td><td>Native Apple / Google OAuth</td><td>Individual accounts, household size, spice level, soft nudges</td><td>HMAC-SHA256 + <code>sessionVersion</code></td></tr>
+          <tr><td><strong>🎨 Themes &amp; Language</strong></td><td>Header &amp; Account</td><td><code>EN/த</code> + Theme toggle</td><td>Classic 3D ↔ Madurai Comedy; persistent bottom tab bar</td><td><code>AsyncStorage</code></td></tr>
+          <tr><td><strong>📢 Store Update Prompt</strong></td><td>Kitchen Tab</td><td>Auto-check on launch</td><td>24h dismissible banner linking App Store &amp; Play Store</td><td><code>GET /api/version</code></td></tr>
+          <tr><td><strong>🛡️ Role-Split Admin Portal</strong></td><td>Admin Tab</td><td>0.5s Refresh + Role tabs</td><td>DAU/WAU/MAU, Force Sign-Out, Activity split: Users / Anon / Admin</td><td><code>GET/POST /api/admin</code></td></tr>
         </tbody>
       </table>
     </section>
