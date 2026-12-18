@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sourashtra Chef — Security &amp; Data Model</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="wiki.css" />
+</head>
+<body>
+  <aside id="wiki-sidebar" class="sidebar"></aside>
+  <main class="main">
+    <div class="breadcrumb"><a href="index.html">Sourashtra Chef Wiki</a> / <strong>Security &amp; Data Model</strong></div>
+
+    <section>
+      <h2>Security &amp; Trust Boundaries</h2>
+      <p class="lead">Defense-in-depth across device permissions, stateless/stateful session checks, and AI output filtering.</p>
+      <div class="diagram-box">
+        <div class="diagram-toolbar">
+          <span class="live-pill"><span class="live-dot"></span> Trust Boundary Flow</span>
+        </div>
+        <div class="mermaid">
+flowchart LR
+    Device["1. Device Perimeter\nCamera / Local Mic (No Audio Saved)\nLocal Notifications Only"]
+    Session["2. Session Perimeter\nHMAC-SHA256 Signed Token\n+ DB Status & sessionVersion Check"]
+    Data["3. Data & AI Perimeter\nRow-Level userId Ownership\n+ Culinary Food Guardrails"]
+    Infra["4. Infra Perimeter\nServer-Only Env Secrets\n+ Managed Store Signing"]
+
+    Device -->|"TLS 1.3"| Session -->|"Verified User"| Data -->|"Server-Side Only"| Infra
+        </div>
+      </div>
+      <div class="cards-2">
+        <div class="mini-card">
+          <h3>Instant Session Revocation</h3>
+          <p>Every request verifies the HMAC signature and checks <code>status = 'active'</code> plus <code>sessionVersion</code> in Neon Postgres, allowing instant Force Sign-Out without blocking accounts.</p>
+        </div>
+        <div class="mini-card">
+          <h3>Privacy-First Cooker Listener</h3>
+          <p>Whistle detection is manual-first by default. Opt-in microphone mode measures live dB volume in memory only — no audio is ever recorded, saved, or uploaded.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Neon Serverless Postgres Data Model</h2>
+      <p class="lead">Lean relational tables paired with a hybrid universal-column + GIN-indexed JSONB event store.</p>
+      <table>
+        <thead>
+          <tr><th>Entity</th><th>Purpose</th><th>Key Design Highlights</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>users</code></td><td>Accounts, roles &amp; preferences</td><td>Stores OAuth identity, <code>role</code>, <code>sessionVersion</code>, <code>householdSize</code>, <code>spiceLevel</code>, <code>totalScans</code>, <code>lastActiveAt</code> (legacy <code>profiles</code> proxied cleanly)</td></tr>
+          <tr><td><code>inventory</code></td><td>Per-user Fridge &amp; Pantry stock</td><td>Row-scoped by <code>userId</code> with <code>expirationDate</code>, storage category, and automatic next-day stale cleanup</td></tr>
+          <tr><td><code>user_dish_feedback</code></td><td>Recipe likes, favorites &amp; cook counts</td><td>Unique <code>(userId, dishSlug)</code> tracking <code>reaction</code>, <code>isFavorite</code>, <code>cookedCount</code></td></tr>
+          <tr><td><code>user_events</code></td><td>Searchable, future-proof analytics</td><td>Fixed universal indexed columns (<code>eventType</code>, <code>screen</code>, <code>targetId</code>, <code>sessionId</code>, <code>anonymousId</code>, <code>durationMs</code>) + GIN-indexed <code>metadata JSONB</code></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <div class="pager">
+      <a href="stack.html">← Tech &amp; Infra Stack</a>
+      <a href="workflows.html">Next: Core Workflows →</a>
+    </div>
+    <footer>Sourashtra Chef · Confluence Architecture Wiki</footer>
+  </main>
+  <script type="module" src="wiki-shell.js"></script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sourashtra Chef — Tech &amp; Infra Stack</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="wiki.css" />
+</head>
+<body>
+  <aside id="wiki-sidebar" class="sidebar"></aside>
+  <main class="main">
+    <div class="breadcrumb"><a href="index.html">Sourashtra Chef Wiki</a> / <strong>Tech &amp; Infra Stack</strong></div>
+
+    <div class="stack-grid">
+      <section>
+        <h2>Tech Stack</h2>
+        <p class="lead">Core frameworks, libraries, and native capabilities powering the application.</p>
+        <table>
+          <thead>
+            <tr><th>Layer</th><th>Technology</th><th>Purpose</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Mobile App</strong></td><td>Expo (React Native), React, TypeScript</td><td>Cross-platform iOS &amp; Android application</td></tr>
+            <tr><td><strong>Navigation &amp; UI</strong></td><td>Expo Router, Reanimated, AsyncStorage, Google Fonts</td><td>Tab navigation, custom themes, offline cache, animations</td></tr>
+            <tr><td><strong>Device Capabilities</strong></td><td>Camera/photo picker, Apple &amp; Google Sign-In, local notifications, on-device audio metering, OTA updates</td><td>Kitchen scanning, authentication, expiry reminders, cooker whistle counter</td></tr>
+            <tr><td><strong>Backend &amp; Web</strong></td><td>Next.js (App Router), React, TypeScript</td><td>Serverless REST APIs, landing page, legal &amp; admin portals</td></tr>
+            <tr><td><strong>Database</strong></td><td>Neon Serverless Postgres</td><td>Users, inventory, dish preferences, and indexed event telemetry</td></tr>
+            <tr><td><strong>AI / Vision</strong></td><td>Google Gemini Vision</td><td>Fridge &amp; pantry photo recognition and ingredient matching</td></tr>
+            <tr><td><strong>Auth &amp; Security</strong></td><td>OAuth (Google / Apple) + HMAC-SHA256 signed sessions</td><td>Individual sign-in, session revocation, role-based admin access</td></tr>
+            <tr><td><strong>Testing</strong></td><td>Node Test Runner + TypeScript strict checks</td><td>Automated unit/integration tests and compile-time safety</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <h2>Infra &amp; Release Stack</h2>
+        <p class="lead">Managed cloud infrastructure for zero-ops scaling, automated builds, and instant OTA rollouts.</p>
+        <table>
+          <thead>
+            <tr><th>Component</th><th>Service / Platform</th><th>Role</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Source Control</strong></td><td>Private Git Repository</td><td>Monorepo for backend APIs and mobile app</td></tr>
+            <tr><td><strong>Web &amp; API Hosting</strong></td><td>Vercel Serverless + Daily Cron</td><td>Auto-deploys backend APIs and scheduled next-day expiry cleanup</td></tr>
+            <tr><td><strong>Managed Database</strong></td><td>Neon Serverless Postgres</td><td>Cloud PostgreSQL database hosting</td></tr>
+            <tr><td><strong>Mobile Cloud Builds</strong></td><td>Expo EAS Build</td><td>Cloud Linux/macOS runners producing signed Android <code>.aab</code> &amp; iOS <code>.ipa</code></td></tr>
+            <tr><td><strong>Mobile OTA Updates</strong></td><td>Expo EAS Update</td><td>Instant JS &amp; asset updates pushed directly to installed apps</td></tr>
+            <tr><td><strong>App Distribution</strong></td><td>Google Play Console &amp; Apple App Store Connect</td><td>Store releases, TestFlight, and app signing</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+
+    <div class="pager">
+      <a href="index.html">← Overview &amp; Features</a>
+      <a href="security.html">Next: Security &amp; Data Model →</a>
+    </div>
+    <footer>Sourashtra Chef · Confluence Architecture Wiki</footer>
+  </main>
+  <script type="module" src="wiki-shell.js"></script>
+</body>
+</html>

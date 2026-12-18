@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sourashtra Chef — Core Workflows</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="wiki.css" />
+</head>
+<body>
+  <aside id="wiki-sidebar" class="sidebar"></aside>
+  <main class="main">
+    <div class="breadcrumb"><a href="index.html">Sourashtra Chef Wiki</a> / <strong>Core Workflows</strong></div>
+
+    <section>
+      <h2>1. AI Fridge Scan &amp; Override Learning</h2>
+      <p class="lead">End-to-end photo recognition with culinary guardrails and user correction feedback.</p>
+      <div class="diagram-box">
+        <div class="diagram-toolbar">
+          <span class="live-pill"><span class="live-dot"></span> Scan Sequence</span>
+        </div>
+        <div class="mermaid">
+sequenceDiagram
+    actor User
+    participant App as Mobile Scan Tab
+    participant API as Serverless Vision API
+    participant Gemini as Gemini Vision
+    participant DB as Neon Serverless Postgres
+
+    User->>App: Snap or pick fridge/pantry photo
+    App->>API: POST image payload + session
+    API->>Gemini: Prompt + schema-enforced JSON request
+    Gemini-->>API: Detected items + alternatives + expiry estimate
+    API->>API: Food Guardrails strip utensils & non-food
+    API->>DB: Log scan_analyzed telemetry & increment totalScans
+    API-->>App: Return preview items for review
+    User->>App: Rename, pick alternative, or remove false positives
+    App->>DB: Save confirmed items + emit scan_correction events
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>2. OAuth Sign-In (Apple &amp; Google)</h2>
+      <p class="lead">Individual account authentication with cryptographic verification and instant session control.</p>
+      <div class="diagram-box">
+        <div class="diagram-toolbar">
+          <span class="live-pill"><span class="live-dot"></span> Auth Sequence</span>
+        </div>
+        <div class="mermaid">
+sequenceDiagram
+    actor User
+    participant App as Mobile / Web Client
+    participant Provider as Apple / Google Identity
+    participant AuthAPI as Serverless Auth API
+    participant DB as Neon Serverless Postgres
+
+    User->>App: Tap Continue with Apple or Google
+    App->>Provider: Native / OAuth sign-in flow
+    Provider-->>App: Signed Identity / ID Token
+    App->>AuthAPI: POST identity token
+    AuthAPI->>AuthAPI: Cryptographically verify token signature
+    AuthAPI->>DB: Upsert user & fetch role + sessionVersion
+    AuthAPI-->>App: Issue HMAC-SHA256 session cookie/token
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>3. 7-Day Plan, To Buy Diff &amp; Next-Day Expiry Loop</h2>
+      <p class="lead">Offline-first meal planning paired with automated expiry notifications and daily cleanup.</p>
+      <div class="diagram-box">
+        <div class="diagram-toolbar">
+          <span class="live-pill"><span class="live-dot"></span> Retention Loop</span>
+        </div>
+        <div class="mermaid">
+flowchart LR
+    Plan["7-Day Meal Plan\n(Sun..Sat · Cached Offline)"] --> Diff["Ingredient Diff Engine\n(Plan Needs − Fridge & Pantry)"]
+    Diff --> ToBuy["Live To Buy List"]
+    Inventory["Inventory Items\n(with expirationDate)"] --> Notif["Local 9:00 AM Reminder\n(Day After Expiry)"]
+    Notif -->|"Tap Notification"| Alerts["Kitchen Alerts Tab\n(Move to To Buy)"]
+    Cron["Daily Cleanup Cron"] -->|"Next-Day Purge"| Inventory
+        </div>
+      </div>
+    </section>
+
+    <div class="pager">
+      <a href="security.html">← Security &amp; Data Model</a>
+      <a href="release.html">Next: CI/CD &amp; OTA Pipeline →</a>
+    </div>
+    <footer>Sourashtra Chef · Confluence Architecture Wiki</footer>
+  </main>
+  <script type="module" src="wiki-shell.js"></script>
+</body>
+</html>

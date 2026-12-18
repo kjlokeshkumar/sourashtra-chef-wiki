@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sourashtra Chef — CI/CD &amp; OTA Pipeline</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="wiki.css" />
+</head>
+<body>
+  <aside id="wiki-sidebar" class="sidebar"></aside>
+  <main class="main">
+    <div class="breadcrumb"><a href="index.html">Sourashtra Chef Wiki</a> / <strong>CI/CD &amp; OTA Pipeline</strong></div>
+
+    <section>
+      <h2>Dual-Channel Release Pipeline</h2>
+      <p class="lead">Fast JS/UI iteration via EAS OTA updates, and full native releases via EAS Cloud Build.</p>
+      <div class="diagram-box">
+        <div class="diagram-toolbar">
+          <span class="live-pill"><span class="live-dot"></span> Release Flow</span>
+        </div>
+        <div class="mermaid">
+flowchart LR
+    Code["Git Push (Private Repo)"] --> Vercel["Vercel Auto-Deploy\n(APIs · Admin · Cron)"]
+    Code --> Decision{"Native Module or\nPermission Change?"}
+    Decision -->|"No (JS / Assets)"| OTA["Expo EAS Update\n(Instant Production OTA)"]
+    Decision -->|"Yes (Native / Store)"| CloudBuild["Expo EAS Cloud Build\n(.aab & .ipa)"]
+    CloudBuild --> Play["Google Play Console"]
+    CloudBuild --> AppStore["Apple App Store Connect"]
+        </div>
+      </div>
+
+      <div class="cards-2">
+        <div class="mini-card">
+          <h3>Instant OTA Channel</h3>
+          <p>Pure React Native JS, UI, and bundled asset updates ship directly to live iOS &amp; Android installs matching the pinned <code>runtimeVersion</code> without waiting for store review.</p>
+        </div>
+        <div class="mini-card">
+          <h3>Store Binary Releases</h3>
+          <p>Native dependency or OS permission updates (such as notifications or opt-in audio metering) build cleanly on EAS Cloud Linux/macOS runners with managed signing.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="pager">
+      <a href="workflows.html">← Core Workflows</a>
+      <a href="index.html">Back to Overview 🏠</a>
+    </div>
+    <footer>Sourashtra Chef · Confluence Architecture Wiki</footer>
+  </main>
+  <script type="module" src="wiki-shell.js"></script>
+</body>
+</html>
