@@ -60,6 +60,74 @@ flowchart LR
       <div class="aws-callout">
         <strong>Why Generalized Inverted Index (GIN) on <code>metadata JSONB</code>?</strong> Adding a new table column every time a new feature ships doesn&rsquo;t scale, while plain unindexed JSON is slow to search. A PostgreSQL <strong>Generalized Inverted Index (GIN)</strong> indexes every key/value inside <code>metadata</code> (such as <code>{"utensil": "instant_pot"}</code> or <code>{"aiGuess": "tomato"}</code>) so ad-hoc queries stay fast without schema migrations, while fixed columns handle sorting and filtering by action, screen, or duration.
       </div>
+
+      <h3 style="margin-top:22px;">PostgreSQL Schema Definitions (DDL)</h3>
+      <pre style="background:#091e42;color:#f4f5f7;padding:14px 16px;border-radius:8px;overflow-x:auto;font-family:'JetBrains Mono',monospace;font-size:12.5px;line-height:1.55;">-- 1. Users (Accounts, Roles, Kitchen Preferences)
+CREATE TABLE users (
+  id              SERIAL PRIMARY KEY,
+  username        VARCHAR(255) UNIQUE NOT NULL,
+  "googleSub"     VARCHAR(255) UNIQUE,
+  email           VARCHAR(320),
+  "displayName"   VARCHAR(255),
+  status          VARCHAR(20) DEFAULT 'active',
+  role            VARCHAR(20) DEFAULT 'user',
+  "sessionVersion" INTEGER NOT NULL DEFAULT 1,
+  "householdSize" INTEGER NOT NULL DEFAULT 2,
+  "spiceLevel"    VARCHAR(30) NOT NULL DEFAULT 'medium',
+  appliances      JSONB NOT NULL DEFAULT '["pressure_cooker","gas_stove","mixie"]'::jsonb,
+  "totalScans"    INTEGER DEFAULT 0,
+  "lastActiveAt"  TIMESTAMP,
+  "createdAt"     TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- 2. Inventory (Per-User Fridge & Pantry Stock)
+CREATE TABLE inventory (
+  id               SERIAL PRIMARY KEY,
+  name             VARCHAR(255) NOT NULL,
+  "sourashtraName" VARCHAR(255),
+  quantity         INTEGER NOT NULL DEFAULT 1,
+  category         VARCHAR(100),
+  "expirationDate" VARCHAR(25),
+  "imageUrl"       TEXT,
+  "userId"         INTEGER REFERENCES users(id),
+  "addedAt"        TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  "updatedAt"      TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- 3. Dish Feedback (Likes, Favorites, Cook Counts)
+CREATE TABLE user_dish_feedback (
+  id             SERIAL PRIMARY KEY,
+  "userId"       INTEGER NOT NULL,
+  "dishSlug"     VARCHAR(255) NOT NULL,
+  reaction       VARCHAR(20),
+  "isFavorite"   BOOLEAN NOT NULL DEFAULT FALSE,
+  "cookedCount"  INTEGER NOT NULL DEFAULT 0,
+  "lastCookedAt" TIMESTAMP,
+  "updatedAt"    TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE ("userId", "dishSlug")
+);
+
+-- 4. User Events (Universal Columns + GIN-Indexed JSONB)
+CREATE TABLE user_events (
+  id            SERIAL PRIMARY KEY,
+  "userId"      INTEGER,
+  "anonymousId" VARCHAR(64),
+  "sessionId"   VARCHAR(64),
+  "eventType"   VARCHAR(64) NOT NULL,
+  screen        VARCHAR(64),
+  "targetId"    VARCHAR(255),
+  "durationMs"  INTEGER,
+  platform      VARCHAR(20),
+  "appVersion"  VARCHAR(32),
+  metadata      JSONB DEFAULT '{}'::jsonb,
+  "createdAt"   TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX idx_user_events_type_created ON user_events ("eventType", "createdAt" DESC);
+CREATE INDEX idx_user_events_user_created ON user_events ("userId", "createdAt" DESC);
+CREATE INDEX idx_user_events_session      ON user_events ("sessionId");
+CREATE INDEX idx_user_events_target       ON user_events ("targetId");
+CREATE INDEX idx_user_events_metadata_gin ON user_events USING GIN (metadata);</pre>
     </section>
 
     <div class="pager">
