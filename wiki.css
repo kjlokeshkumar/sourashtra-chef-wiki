@@ -336,3 +336,9 @@ footer { text-align: center; color: var(--muted); font-size: 0.82rem; margin-top
   .main { padding: 20px 16px 48px; }
   .stack-grid { grid-template-columns: 1fr; }
 }
+
+/* Crisp vertical column dividers for multi-column tables */
+table { border-collapse: collapse; }
+th, td { border-right: 1px solid #dfe1e6; }
+th:last-child, td:last-child { border-right: none; }
+
