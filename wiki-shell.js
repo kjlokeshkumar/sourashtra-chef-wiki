@@ -5,6 +5,7 @@ const NAV_ITEMS = [
   { href: 'features.html', icon: '✨', label: 'Product Features' },
   { href: 'stack.html', icon: '🧱', label: 'Tech & Infra Stack' },
   { href: 'security.html', icon: '🔐', label: 'Security & Data Model' },
+  { href: 'apis.html', icon: '🔌', label: 'API Reference' },
   { href: 'workflows.html', icon: '⚡', label: 'Core Workflows' },
   { href: 'release.html', icon: '🚀', label: 'CI/CD & OTA Pipeline' },
 ];

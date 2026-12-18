@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sourashtra Chef — API Reference</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="wiki.css" />
+  <style>
+    .method-pill { display: inline-block; padding: 2px 7px; border-radius: 5px; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; }
+    .m-get { background: #e3fcef; color: #006644; }
+    .m-post { background: #deebff; color: #0747a6; }
+    .m-put { background: #fffae6; color: #974f0c; }
+    .m-del { background: #ffebe6; color: #bf2600; }
+    pre.api-code { background: #091e42; color: #f4f5f7; padding: 14px 16px; border-radius: 8px; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1.55; margin: 10px 0 18px; }
+    .api-card { background: #ffffff; border: 1px solid #dfe1e6; border-radius: 10px; padding: 18px 20px; margin-bottom: 18px; box-shadow: 0 1px 3px rgba(9,30,66,0.06); }
+    .api-card h3 { margin: 0 0 6px; font-size: 16px; color: #172b4d; }
+    .api-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+  </style>
+</head>
+<body>
+  <aside id="wiki-sidebar" class="sidebar"></aside>
+  <main class="main">
+    <div class="breadcrumb"><a href="index.html">Sourashtra Chef Wiki</a> / <strong>API Reference</strong></div>
+
+    <section>
+      <h2>All Application APIs (Next.js App Router)</h2>
+      <p class="lead">Base URL: <code>https://fridge-inventory-one.vercel.app</code> · Authenticated routes accept either the <code>HttpOnly</code> session cookie or <code>Authorization: Bearer &lt;token&gt;</code>.</p>
+      <table>
+        <thead>
+          <tr><th>Endpoint</th><th>Methods</th><th>Auth</th><th>Purpose</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>/api/auth</code></td><td><span class="method-pill m-get">GET</span> <span class="method-pill m-post">POST</span> <span class="method-pill m-del">DELETE</span></td><td>Public / Session</td><td>Inspect session, sign in (Apple ID token, Google ID token, or passkey), and sign out.</td></tr>
+          <tr><td><code>/api/auth/google/nonce</code></td><td><span class="method-pill m-post">POST</span></td><td>Public</td><td>Issues a cryptographic nonce for Google OAuth sign-in verification.</td></tr>
+          <tr><td><code>/api/account</code></td><td><span class="method-pill m-del">DELETE</span></td><td>User Session</td><td>Deletes the signed-in user and cascades across inventory, feedback, profiles, and events.</td></tr>
+          <tr><td><code>/api/profiles</code></td><td><span class="method-pill m-get">GET</span> <span class="method-pill m-post">POST</span> <span class="method-pill m-put">PUT</span> <span class="method-pill m-del">DELETE</span></td><td>User Session</td><td>Reads &amp; updates <code>householdSize</code>, <code>spiceLevel</code>, and <code>appliances</code> (JSONB) on <code>users</code>.</td></tr>
+          <tr><td><code>/api/inventory</code></td><td><span class="method-pill m-get">GET</span> <span class="method-pill m-post">POST</span> <span class="method-pill m-put">PUT</span> <span class="method-pill m-del">DELETE</span></td><td>User Session</td><td>Per-user CRUD for Fridge &amp; Pantry items (with <code>sourashtraName</code> &amp; <code>expirationDate</code>).</td></tr>
+          <tr><td><code>/api/analyze-image</code></td><td><span class="method-pill m-post">POST</span></td><td>Public / Session</td><td>Analyzes camera/library food photos with Gemini Vision + culinary guardrails.</td></tr>
+          <tr><td><code>/api/shopping-list</code></td><td><span class="method-pill m-get">GET</span></td><td>Public / Session</td><td>Computes live <strong>To Buy</strong> items by subtracting current inventory from planned meals.</td></tr>
+          <tr><td><code>/api/recipes</code></td><td><span class="method-pill m-get">GET</span></td><td>Public / Session</td><td>Returns localized Sourashtra recipes + 7-day meal plan (<code>?lang=English|Tamil&amp;seed=0</code>).</td></tr>
+          <tr><td><code>/api/recipes/feedback</code></td><td><span class="method-pill m-get">GET</span> <span class="method-pill m-post">POST</span></td><td>User Session</td><td>Saves per-user dish reactions (<code>like</code>/<code>dislike</code>), favorites, and cook counts.</td></tr>
+          <tr><td><code>/api/recipes/substitute</code></td><td><span class="method-pill m-post">POST</span></td><td>Public / Session</td><td>Suggests authentic Sourashtra ingredient substitutions for missing items.</td></tr>
+          <tr><td><code>/api/recipes/offline-html</code></td><td><span class="method-pill m-post">POST</span></td><td>Public / Session</td><td>Renders a printable / offline HTML recipe card bundle.</td></tr>
+          <tr><td><code>/api/calendar/ics</code></td><td><span class="method-pill m-get">GET</span> <span class="method-pill m-post">POST</span></td><td>Public / Session</td><td>Exports single-day or 7-day meal plans as RFC 5545 <code>.ics</code> calendar files.</td></tr>
+          <tr><td><code>/api/events</code></td><td><span class="method-pill m-post">POST</span></td><td>Public / Session</td><td>Records telemetry into <code>user_events</code> (universal columns + GIN-indexed <code>metadata JSONB</code>).</td></tr>
+          <tr><td><code>/api/admin</code></td><td><span class="method-pill m-get">GET</span> <span class="method-pill m-post">POST</span></td><td>Admin Role</td><td>Admin analytics (DAU/WAU/MAU, top recipes, scan corrections, role-split events) &amp; moderation actions.</td></tr>
+          <tr><td><code>/api/version</code></td><td><span class="method-pill m-get">GET</span></td><td>Public</td><td>Returns current <code>latestVersion</code>, App Store / Play Store URLs, and release notes for update prompts.</td></tr>
+          <tr><td><code>/api/cron/purge-stale</code></td><td><span class="method-pill m-get">GET</span></td><td>Cron Secret</td><td>Daily scheduled job that purges inventory items past their next-day expiry grace window.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Request &amp; Response Examples</h2>
+
+      <div class="api-card">
+        <h3>1. Authentication — <code>POST /api/auth</code> &amp; <code>GET /api/auth</code></h3>
+        <div class="api-grid">
+          <div>
+            <strong>Request (Google / Apple Sign-In)</strong>
+            <pre class="api-code">{
+  "googleIdToken": "eyJhbGciOiJSUzI1NiIs..."
+}
+// or for Apple:
+{
+  "appleIdentityToken": "eyJraWQiOi...",
+  "fullName": "Lokesh Kumar",
+  "email": "user@example.com"
+}</pre>
+          </div>
+          <div>
+            <strong>Response (200 OK)</strong>
+            <pre class="api-code">{
+  "success": true,
+  "token": "hmac-signed-session-token",
+  "user": {
+    "id": 12,
+    "username": "google_a8f31c",
+    "email": "user@example.com",
+    "displayName": "Lokesh Kumar",
+    "role": "user"
+  }
+}</pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="api-card">
+        <h3>2. Kitchen Profile &amp; Appliances — <code>GET /api/profiles</code> &amp; <code>PUT /api/profiles</code></h3>
+        <div class="api-grid">
+          <div>
+            <strong>Request (<code>PUT /api/profiles</code>)</strong>
+            <pre class="api-code">{
+  "id": 12,
+  "householdSize": 4,
+  "spiceLevel": "spicy",
+  "appliances": [
+    "pressure_cooker",
+    "gas_stove",
+    "instant_pot",
+    "air_fryer",
+    "food_processor"
+  ]
+}</pre>
+          </div>
+          <div>
+            <strong>Response (200 OK)</strong>
+            <pre class="api-code">{
+  "success": true,
+  "profile": {
+    "id": 12,
+    "name": "Lokesh Kumar",
+    "householdSize": 4,
+    "spiceLevel": "spicy",
+    "appliances": [
+      "pressure_cooker",
+      "gas_stove",
+      "instant_pot",
+      "air_fryer",
+      "food_processor"
+    ]
+  }
+}</pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="api-card">
+        <h3>3. Inventory &amp; AI Photo Scan — <code>POST /api/analyze-image</code> &amp; <code>POST /api/inventory</code></h3>
+        <div class="api-grid">
+          <div>
+            <strong>Request (<code>POST /api/analyze-image</code>)</strong>
+            <pre class="api-code">{
+  "images": ["data:image/jpeg;base64,/9j/4AAQ..."],
+  "location": "fridge",
+  "previewOnly": true
+}</pre>
+          </div>
+          <div>
+            <strong>Response (200 OK)</strong>
+            <pre class="api-code">{
+  "items": [
+    {
+      "name": "Tomato",
+      "category": "Vegetable",
+      "quantity": 4,
+      "alternatives": ["Cherry Tomato", "Red Onion"],
+      "needsReview": false
+    }
+  ]
+}</pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="api-card">
+        <h3>4. Recipes &amp; Dish Feedback — <code>GET /api/recipes</code> &amp; <code>POST /api/recipes/feedback</code></h3>
+        <div class="api-grid">
+          <div>
+            <strong>Request (<code>POST /api/recipes/feedback</code>)</strong>
+            <pre class="api-code">{
+  "dishSlug": "ambad-bhaath",
+  "reaction": "like",
+  "isFavorite": true,
+  "markCooked": true
+}</pre>
+          </div>
+          <div>
+            <strong>Response (<code>GET /api/recipes?lang=English&amp;seed=0</code>)</strong>
+            <pre class="api-code">{
+  "recipes": [
+    {
+      "id": "ambad-bhaath",
+      "title": "Ambad Bhaath",
+      "category": "Rice & Pulses",
+      "fridgeIngredientsUsed": ["Tomato - 200g"],
+      "pantryAdditives": ["Toor Dal - 80g"],
+      "steps": ["Pressure cook for 3 to 4 whistles..."],
+      "totalCalories": 420
+    }
+  ],
+  "weeklyPlan": [ /* Sun..Sat slots */ ]
+}</pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="api-card">
+        <h3>5. Telemetry, Admin &amp; Store Version — <code>POST /api/events</code>, <code>GET /api/admin</code>, <code>GET /api/version</code></h3>
+        <div class="api-grid">
+          <div>
+            <strong>Request (<code>POST /api/events</code>)</strong>
+            <pre class="api-code">{
+  "eventType": "utensil_switched",
+  "anonymousId": "anon_m4x9k",
+  "sessionId": "sess_m4x9k",
+  "screen": "recipes",
+  "targetId": "ambad-bhaath",
+  "platform": "ios",
+  "appVersion": "1.26.0",
+  "metadata": { "utensil": "instant_pot", "stepIndex": 2 }
+}</pre>
+          </div>
+          <div>
+            <strong>Response (<code>GET /api/version</code>)</strong>
+            <pre class="api-code">{
+  "version": 2,
+  "status": "active",
+  "latestVersion": "1.26.0",
+  "iosUrl": "https://apps.apple.com/app/sourashtra-chef/id6845915218",
+  "androidUrl": "https://play.google.com/store/apps/details?id=com.fridge.ai",
+  "releaseNotes": "Try the new Cooker Whistle Counter, Cultural Welcome Hero, and Expiry Reminders!"
+}</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="pager">
+      <a href="security.html">← Security &amp; Data Model</a>
+      <a href="workflows.html">Next: Core Workflows →</a>
+    </div>
+    <footer>Sourashtra Chef · Architecture Wiki</footer>
+  </main>
+  <script type="module" src="wiki-shell.js?v=3"></script>
+</body>
+</html>
