@@ -35,3 +35,4 @@
 ## Links
 - **Website**: [fridge-inventory-one.vercel.app](https://fridge-inventory-one.vercel.app)
 - **iOS App Store**: [Sourashtra Chef on App Store](https://apps.apple.com/app/sourashtra-chef/id6845915218)
+- **Google Play Store**: [Sourashtra Chef on Google Play](https://play.google.com/store/apps/details?id=com.fridge.ai)
