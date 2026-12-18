@@ -3,98 +3,367 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sourashtra Chef — Architecture &amp; Tech Wiki</title>
+  <title>Sourashtra Chef — System Architecture &amp; Engineering Wiki</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #fffdf6;
-      --card: #ffffff;
-      --strip: #fdeed9;
-      --teal: #245961;
-      --text: #1f1a17;
-      --muted: #5c4d42;
-      --border: rgba(36, 89, 97, 0.22);
+      --bg: #0b1116;
+      --surface: #121b22;
+      --surface-2: #17232c;
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #e6edf3;
+      --muted: #94a3b8;
+      --accent: #2dd4bf;
+      --accent-soft: rgba(45, 212, 191, 0.12);
+      --gold: #fbbf24;
+      --gold-soft: rgba(251, 191, 36, 0.12);
     }
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
-      padding: 28px 16px 48px;
+      line-height: 1.65;
+      display: flex;
+      min-height: 100vh;
     }
-    .container { max-width: 900px; margin: 0 auto; }
-    .hero {
-      background: var(--card);
-      border: 1.5px solid var(--border);
-      border-radius: 16px;
-      padding: 26px 24px;
-      margin-bottom: 24px;
-      box-shadow: 0 6px 20px rgba(31, 26, 23, 0.05);
+    /* Sidebar */
+    .sidebar {
+      width: 268px;
+      flex-shrink: 0;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 24px 18px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
     }
-    h1 { margin: 0 0 8px; font-size: 1.75rem; color: var(--text); }
-    h1 span { color: var(--teal); }
-    .subtitle { margin: 0 0 14px; color: var(--muted); font-size: 1rem; }
-    .links { display: flex; flex-wrap: wrap; gap: 10px; }
-    .pill {
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #1d5b63, #2dd4bf);
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+    }
+    .brand-name { font-weight: 700; font-size: 1.02rem; letter-spacing: -0.01em; }
+    .version-pill {
       display: inline-block;
-      padding: 7px 14px;
-      border-radius: 8px;
-      background: var(--teal);
-      color: #fff;
-      text-decoration: none;
-      font-size: 0.88rem;
+      margin-bottom: 20px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid rgba(251, 191, 36, 0.3);
+      font-size: 0.74rem;
+      font-weight: 600;
+      font-family: "JetBrains Mono", monospace;
+    }
+    .nav-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin: 14px 0 8px 10px;
       font-weight: 600;
     }
-    .pill.secondary {
-      background: #fff;
-      color: var(--teal);
-      border: 1.5px solid var(--border);
+    .nav-link {
+      display: block;
+      padding: 7px 10px;
+      border-radius: 8px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.87rem;
+      font-weight: 500;
+      transition: background 0.15s, color 0.15s;
     }
-    .section {
-      background: var(--card);
-      border: 1.5px solid var(--border);
-      border-radius: 14px;
-      padding: 20px 22px;
-      margin-bottom: 20px;
+    .nav-link:hover, .nav-link.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    /* Main */
+    .main {
+      flex: 1;
+      min-width: 0;
+      padding: 36px 40px 64px;
+      max-width: 1040px;
+    }
+    .hero {
+      background: linear-gradient(145deg, #122029, #101820);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 32px;
+      margin-bottom: 28px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top right, rgba(45, 212, 191, 0.12), transparent 55%);
+      pointer-events: none;
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 2rem;
+      letter-spacing: -0.02em;
+    }
+    .hero h1 span { color: var(--accent); }
+    .hero p { margin: 0 0 20px; color: var(--muted); max-width: 68ch; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; position: relative; z-index: 1; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: 9px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.15s, opacity 0.15s;
+    }
+    .btn:hover { transform: translateY(-1px); opacity: 0.94; }
+    .btn-primary { background: var(--accent); color: #071316; }
+    .btn-outline { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+    .kpi-label { font-size: 0.76rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .kpi-val { font-size: 1.35rem; font-weight: 700; color: var(--accent); margin-top: 4px; }
+    .kpi-sub { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px 28px;
+      margin-bottom: 24px;
+    }
+    section h2 {
+      margin: 0 0 8px;
+      font-size: 1.28rem;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    section p.lead { margin: 0 0 18px; color: var(--muted); font-size: 0.94rem; }
+    .diagram-box {
+      background: #0d141a;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
       overflow-x: auto;
+      margin-top: 12px;
     }
-    h2 { margin: 0 0 14px; font-size: 1.2rem; color: var(--teal); }
-    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    .mermaid { display: flex; justify-content: center; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
     th, td {
       text-align: left;
-      padding: 10px 12px;
-      border-bottom: 1px solid rgba(36, 89, 97, 0.14);
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
       vertical-align: top;
     }
     th {
-      background: var(--strip);
       color: var(--muted);
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.06em;
+      background: var(--surface-2);
     }
     tr:last-child td { border-bottom: none; }
-    footer { text-align: center; color: var(--muted); font-size: 0.84rem; margin-top: 24px; }
+    code {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.82em;
+      background: var(--surface-2);
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: var(--gold);
+    }
+
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .tab-btn {
+      padding: 7px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: rgba(45, 212, 191, 0.4);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .cards-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+    .mini-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .mini-card h3 { margin: 0 0 6px; font-size: 0.98rem; color: var(--accent); }
+    .mini-card p { margin: 0; font-size: 0.86rem; color: var(--muted); }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin-top: 16px;
+    }
+    @media (max-width: 860px) {
+      body { flex-direction: column; }
+      .sidebar {
+        width: 100%;
+        height: auto;
+        position: static;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+      .main { padding: 20px 16px 48px; }
+    }
   </style>
 </head>
 <body>
-  <div class="container">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-badge">👨‍🍳</div>
+      <div class="brand-name">Sourashtra Chef</div>
+    </div>
+    <span class="version-pill">v1.26.0 · Architecture Wiki</span>
+
+    <div class="nav-label">Documentation</div>
+    <a class="nav-link active" href="#overview">System Overview</a>
+    <a class="nav-link" href="#tech-stack">Tech Stack</a>
+    <a class="nav-link" href="#infra-stack">Infra &amp; Release Stack</a>
+    <a class="nav-link" href="#security">Security &amp; Trust Boundaries</a>
+    <a class="nav-link" href="#workflows">Core Workflows</a>
+    <a class="nav-link" href="#data-model">Data Model &amp; Telemetry</a>
+    <a class="nav-link" href="#release-pipeline">CI/CD &amp; OTA Pipeline</a>
+  </aside>
+
+  <main class="main">
     <div class="hero">
-      <h1>👨‍🍳 Sourashtra <span>Chef</span> — Tech &amp; Infra Wiki</h1>
-      <p class="subtitle">
-        Mobile-first AI kitchen companion for iOS &amp; Android — fridge/pantry photo scanning,
-        7-day authentic Sourashtra &amp; Madurai meal planning, and live grocery diffing.
+      <h1>Sourashtra <span>Chef</span> Engineering Wiki</h1>
+      <p>
+        High-level system architecture, security boundaries, AI vision workflows, and dual-channel mobile release pipeline
+        for the iOS &amp; Android kitchen companion.
       </p>
-      <div class="links">
-        <a class="pill" href="https://apps.apple.com/app/sourashtra-chef/id6845915218" target="_blank" rel="noopener">iOS App Store</a>
-        <a class="pill" href="https://play.google.com/store/apps/details?id=com.fridge.ai" target="_blank" rel="noopener">Google Play Store</a>
-        <a class="pill secondary" href="https://fridge-inventory-one.vercel.app" target="_blank" rel="noopener">App Website</a>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://apps.apple.com/app/sourashtra-chef/id6845915218" target="_blank" rel="noopener">🍎 iOS App Store</a>
+        <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.fridge.ai" target="_blank" rel="noopener">🤖 Google Play Store</a>
+        <a class="btn btn-outline" href="https://fridge-inventory-one.vercel.app" target="_blank" rel="noopener">🌐 App Website</a>
       </div>
     </div>
 
-    <div class="section">
-      <h2>1. Tech Stack</h2>
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Platforms</div>
+        <div class="kpi-val">iOS + Android</div>
+        <div class="kpi-sub">Expo SDK 58 / React Native</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Backend</div>
+        <div class="kpi-val">Next.js 16</div>
+        <div class="kpi-sub">Serverless Edge &amp; APIs</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">AI Engine</div>
+        <div class="kpi-val">Gemini Vision</div>
+        <div class="kpi-sub">Food Recognition + Guardrails</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Data Layer</div>
+        <div class="kpi-val">Serverless PG</div>
+        <div class="kpi-sub">Relational + GIN-Indexed JSONB</div>
+      </div>
+    </div>
+
+    <section id="overview">
+      <h2>1. System Overview</h2>
+      <p class="lead">
+        A mobile-first architecture where native iOS &amp; Android clients communicate over HTTPS with serverless Next.js APIs,
+        backed by managed PostgreSQL, Gemini Vision, and dual-channel delivery (Store Binaries + Instant OTA).
+      </p>
+      <div class="diagram-box">
+        <div class="mermaid">
+flowchart TB
+    subgraph Clients["Mobile Clients (iOS & Android · v1.26.0)"]
+        Tabs["Expo Router Tabs\n(Kitchen · Scan · Recipes · Admin)"]
+        Local["On-Device Capabilities\n(AsyncStorage · Local Notifications · Audio Metering)"]
+        Hero["Animated Cultural Hero & Cooker Whistle"]
+    end
+
+    subgraph Cloud["Serverless API & Business Logic"]
+        API["Next.js 16 App Router APIs"]
+        Auth["Session & Role Boundary\n(HMAC-SHA256 + sessionVersion)"]
+        Engine["Food Guardrails & Sourashtra Recipe Engine"]
+        Cron["Daily Stale-Item Cleanup Cron"]
+    end
+
+    subgraph Managed["Managed Services & Distribution"]
+        DB[("Serverless PostgreSQL")]
+        AI["Google Gemini Vision API"]
+        Identity["Apple & Google OAuth"]
+        EAS["Expo EAS Build & OTA Updates"]
+        Stores["App Store & Google Play"]
+    end
+
+    Tabs -->|"HTTPS REST"| API
+    Tabs <--> Local
+    Tabs --> Hero
+    API --> Auth --> Engine
+    API -->|"Parameterized SQL"| DB
+    Cron -->|"Daily Purge"| DB
+    API -->|"Image Analysis"| AI
+    API -->|"Token Verification"| Identity
+    EAS -->|"OTA JS/Asset Bundles"| Tabs
+    EAS -->|"Signed .ipa / .aab"| Stores
+        </div>
+      </div>
+    </section>
+
+    <section id="tech-stack">
+      <h2>2. Tech Stack</h2>
+      <p class="lead">Core frameworks, libraries, and native capabilities powering the application.</p>
       <table>
         <thead>
           <tr><th>Layer</th><th>Technology</th><th>Purpose</th></tr>
@@ -110,10 +379,11 @@
           <tr><td><strong>Testing</strong></td><td>Node Test Runner + TypeScript strict checks</td><td>Automated unit/integration tests and compile-time safety</td></tr>
         </tbody>
       </table>
-    </div>
+    </section>
 
-    <div class="section">
-      <h2>2. Infra &amp; Release Stack</h2>
+    <section id="infra-stack">
+      <h2>3. Infra &amp; Release Stack</h2>
+      <p class="lead">Managed cloud infrastructure for zero-ops scaling, automated builds, and instant OTA rollouts.</p>
       <table>
         <thead>
           <tr><th>Component</th><th>Service / Platform</th><th>Role</th></tr>
@@ -122,14 +392,175 @@
           <tr><td><strong>Source Control</strong></td><td>Private Git Repository</td><td>Monorepo for backend APIs and mobile app</td></tr>
           <tr><td><strong>Web &amp; API Hosting</strong></td><td>Serverless Cloud Hosting + Daily Cron</td><td>Auto-deploys backend APIs and scheduled stale-data cleanup</td></tr>
           <tr><td><strong>Managed Database</strong></td><td>Managed Serverless Postgres</td><td>Cloud database hosting</td></tr>
-          <tr><td><strong>Mobile Cloud Builds</strong></td><td>Expo EAS Build</td><td>Cloud Linux/macOS runners producing signed Android .aab &amp; iOS .ipa</td></tr>
+          <tr><td><strong>Mobile Cloud Builds</strong></td><td>Expo EAS Build</td><td>Cloud Linux/macOS runners producing signed Android <code>.aab</code> &amp; iOS <code>.ipa</code></td></tr>
           <tr><td><strong>Mobile OTA Updates</strong></td><td>Expo EAS Update</td><td>Instant JS &amp; asset updates pushed directly to installed apps</td></tr>
           <tr><td><strong>App Distribution</strong></td><td>Google Play Console &amp; Apple App Store Connect</td><td>Store releases, TestFlight, and app signing</td></tr>
         </tbody>
       </table>
-    </div>
+    </section>
 
-    <footer>Maintained as a public technical overview for Sourashtra Chef.</footer>
-  </div>
+    <section id="security">
+      <h2>4. Security &amp; Trust Boundaries</h2>
+      <p class="lead">Defense-in-depth across device permissions, stateless/stateful session checks, and AI output filtering.</p>
+      <div class="diagram-box">
+        <div class="mermaid">
+flowchart LR
+    Device["1. Device Perimeter\nCamera / Local Mic (No Audio Saved)\nLocal Notifications Only"]
+    Session["2. Session Perimeter\nHMAC-SHA256 Signed Token\n+ DB Status & sessionVersion Check"]
+    Data["3. Data & AI Perimeter\nRow-Level userId Ownership\n+ Culinary Food Guardrails"]
+    Infra["4. Infra Perimeter\nServer-Only Env Secrets\n+ Managed Store Signing"]
+
+    Device -->|"TLS 1.3"| Session -->|"Verified User"| Data -->|"Server-Side Only"| Infra
+        </div>
+      </div>
+      <div class="cards-2">
+        <div class="mini-card">
+          <h3>Instant Session Revocation</h3>
+          <p>Every request verifies the HMAC signature and checks <code>status = 'active'</code> plus <code>sessionVersion</code> in Postgres, allowing instant sign-out without blocking accounts.</p>
+        </div>
+        <div class="mini-card">
+          <h3>Privacy-First Cooker Listener</h3>
+          <p>Whistle detection is manual-first by default. Opt-in microphone mode measures live dB volume in memory only — no audio is ever recorded or uploaded.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="workflows">
+      <h2>5. Core Workflows</h2>
+      <p class="lead">Interactive sequence views of AI fridge scanning, 7-day grocery diffing, and authentication.</p>
+      <div class="tabs">
+        <button class="tab-btn active" onclick="showTab('scan', this)">📷 AI Fridge Scan &amp; Corrections</button>
+        <button class="tab-btn" onclick="showTab('auth', this)">🔐 OAuth Sign-In</button>
+        <button class="tab-btn" onclick="showTab('plan', this)">📅 7-Day Plan &amp; Expiry Loop</button>
+      </div>
+
+      <div id="tab-scan" class="tab-panel active">
+        <div class="diagram-box">
+          <div class="mermaid">
+sequenceDiagram
+    actor User
+    participant App as Mobile Scan Tab
+    participant API as Serverless Vision API
+    participant Gemini as Gemini Vision
+    participant DB as Serverless Postgres
+
+    User->>App: Snap or pick fridge/pantry photo
+    App->>API: POST image payload + session
+    API->>Gemini: Prompt + schema-enforced JSON request
+    Gemini-->>API: Detected items + alternatives + expiry estimate
+    API->>API: Food Guardrails strip utensils & non-food
+    API->>DB: Log scan_analyzed telemetry & increment totalScans
+    API-->>App: Return preview items for review
+    User->>App: Rename, pick alternative, or remove false positives
+    App->>DB: Save confirmed items + emit scan_correction events
+          </div>
+        </div>
+      </div>
+
+      <div id="tab-auth" class="tab-panel">
+        <div class="diagram-box">
+          <div class="mermaid">
+sequenceDiagram
+    actor User
+    participant App as Mobile / Web Client
+    participant Provider as Apple / Google Identity
+    participant AuthAPI as Serverless Auth API
+    participant DB as Serverless Postgres
+
+    User->>App: Tap Continue with Apple or Google
+    App->>Provider: Native / OAuth sign-in flow
+    Provider-->>App: Signed Identity / ID Token
+    App->>AuthAPI: POST identity token
+    AuthAPI->>AuthAPI: Cryptographically verify token signature
+    AuthAPI->>DB: Upsert user & fetch role + sessionVersion
+    AuthAPI-->>App: Issue HMAC-SHA256 session cookie/token
+          </div>
+        </div>
+      </div>
+
+      <div id="tab-plan" class="tab-panel">
+        <div class="diagram-box">
+          <div class="mermaid">
+flowchart LR
+    Plan["7-Day Meal Plan\n(Sun..Sat · Cached Offline)"] --> Diff["Ingredient Diff Engine\n(Plan Needs − Fridge & Pantry)"]
+    Diff --> ToBuy["Live To Buy List"]
+    Inventory["Inventory Items\n(with expirationDate)"] --> Notif["Local 9:00 AM Reminder\n(Day After Expiry)"]
+    Notif -->|"Tap Notification"| Alerts["Kitchen Alerts Tab\n(Move to To Buy)"]
+    Cron["Daily Cleanup Cron"] -->|"Next-Day Purge"| Inventory
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="data-model">
+      <h2>6. Data Model &amp; Extensible Telemetry</h2>
+      <p class="lead">Lean relational tables paired with a hybrid universal-column + GIN-indexed JSONB event store.</p>
+      <table>
+        <thead>
+          <tr><th>Entity</th><th>Purpose</th><th>Key Design Highlights</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>users</code></td><td>Accounts, roles &amp; preferences</td><td>Stores OAuth identity, <code>role</code>, <code>sessionVersion</code>, <code>householdSize</code>, <code>spiceLevel</code>, <code>totalScans</code>, <code>lastActiveAt</code></td></tr>
+          <tr><td><code>inventory</code></td><td>Per-user Fridge &amp; Pantry stock</td><td>Row-scoped by <code>userId</code> with <code>expirationDate</code>, storage category, and automatic next-day stale cleanup</td></tr>
+          <tr><td><code>user_dish_feedback</code></td><td>Recipe likes, favorites &amp; cook counts</td><td>Unique <code>(userId, dishSlug)</code> tracking <code>reaction</code>, <code>isFavorite</code>, <code>cookedCount</code></td></tr>
+          <tr><td><code>user_events</code></td><td>Searchable, future-proof analytics</td><td>Fixed universal indexed columns (<code>eventType</code>, <code>screen</code>, <code>targetId</code>, <code>sessionId</code>, <code>anonymousId</code>, <code>durationMs</code>) + GIN-indexed <code>metadata JSONB</code></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="release-pipeline">
+      <h2>7. Dual-Channel Release Pipeline</h2>
+      <p class="lead">Fast JS/UI iteration via EAS OTA updates, and full native releases via EAS Cloud Build.</p>
+      <div class="diagram-box">
+        <div class="mermaid">
+flowchart LR
+    Code["Git Push (Private Repo)"] --> Vercel["Serverless API Auto-Deploy"]
+    Code --> Decision{"Native Module or\nPermission Change?"}
+    Decision -->|"No (JS / Assets)"| OTA["Expo EAS Update\n(Instant Production OTA)"]
+    Decision -->|"Yes (Native / Store)"| CloudBuild["Expo EAS Cloud Build\n(.aab & .ipa)"]
+    CloudBuild --> Play["Google Play Console"]
+    CloudBuild --> AppStore["Apple App Store Connect"]
+        </div>
+      </div>
+    </section>
+
+    <footer>Sourashtra Chef · Public Architecture &amp; Engineering Wiki</footer>
+  </main>
+
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: 'dark',
+      themeVariables: {
+        primaryColor: '#17232c',
+        primaryTextColor: '#e6edf3',
+        primaryBorderColor: '#2dd4bf',
+        lineColor: '#64748b',
+        secondaryColor: '#121b22',
+        tertiaryColor: '#0b1116'
+      }
+    });
+  </script>
+  <script>
+    function showTab(name, btn) {
+      document.querySelectorAll('.tab-panel').forEach((p) => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+      document.getElementById('tab-' + name).classList.add('active');
+      btn.classList.add('active');
+    }
+    const navLinks = Array.from(document.querySelectorAll('.nav-link'));
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY + 120;
+      for (let i = navLinks.length - 1; i >= 0; i--) {
+        const target = document.querySelector(navLinks[i].getAttribute('href'));
+        if (target && target.offsetTop <= y) {
+          navLinks.forEach((l) => l.classList.remove('active'));
+          navLinks[i].classList.add('active');
+          break;
+        }
+      }
+    });
+  </script>
 </body>
 </html>
