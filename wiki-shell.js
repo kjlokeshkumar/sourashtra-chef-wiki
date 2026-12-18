@@ -8,6 +8,7 @@ const NAV_ITEMS = [
   { href: 'apis.html', icon: '🔌', label: 'API Reference' },
   { href: 'workflows.html', icon: '⚡', label: 'Core Workflows' },
   { href: 'release.html', icon: '🚀', label: 'CI/CD & OTA Pipeline' },
+  { href: 'backlog.html', icon: '📋', label: 'Product Backlog' },
 ];
 
 const currentFile = window.location.pathname.split('/').pop() || 'index.html';

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sourashtra Chef — Product Backlog</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="wiki.css?v=2" />
+</head>
+<body>
+  <aside id="wiki-sidebar" class="sidebar"></aside>
+  <main class="main">
+    <div class="breadcrumb"><a href="index.html">Sourashtra Chef Wiki</a> / <strong>Product Backlog</strong></div>
+
+    <section>
+      <h2>📋 Product &amp; Architecture Backlog</h2>
+      <p class="lead">Prioritized future enhancements tracked alongside <code>docs/BACKLOG.md</code> for upcoming releases.</p>
+      <table>
+        <thead>
+          <tr><th>Priority</th><th>Item</th><th>Area</th><th>Problem / Goal</th><th>Planned Implementation</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>P1</strong></td>
+            <td><strong>🌐 3-Language Translation Matrix</strong></td>
+            <td>Localization</td>
+            <td>Eliminate mixed English / Tamil / Sourashtra labels across UI, ingredients, and recipes</td>
+            <td>Canonical 3-column table (<strong>English</strong> | <strong>Tamil</strong> | <strong>Sourashtra in English script</strong>), audited and refined with native speakers</td>
+          </tr>
+          <tr>
+            <td><strong>P2</strong></td>
+            <td><strong>⌚ Wearables &amp; Voice Shortcuts (IoT Phase 2)</strong></td>
+            <td>Cook Companion</td>
+            <td>Hands-free timer alerts when away from the phone</td>
+            <td>Apple Watch / Wear OS haptic alerts and Siri / Google Assistant voice triggers (<em>&ldquo;Start Instant Pot 10m release&rdquo;</em>)</td>
+          </tr>
+          <tr>
+            <td><strong>P2</strong></td>
+            <td><strong>🤖 Server-Side AI Utensil Adapter</strong></td>
+            <td>Recipes</td>
+            <td>Handle nuanced regional dishes beyond deterministic rule conversion</td>
+            <td>Optional Gemini endpoint (<code>/api/recipes/adapt-utensil</code>) for custom water ratios, temps, and step rewrites</td>
+          </tr>
+          <tr>
+            <td><strong>P3</strong></td>
+            <td><strong>🔌 Matter, SmartThings &amp; Smart Plugs (IoT Phase 3)</strong></td>
+            <td>Smart Kitchen</td>
+            <td>Automate shutoff &amp; preheat across legacy and Wi-Fi appliances</td>
+            <td>Wi-Fi Smart Plug power-drop detection for rice/slow cookers; Matter / SmartThings / ThinQ preheat &amp; timer push</td>
+          </tr>
+          <tr>
+            <td><strong>P3</strong></td>
+            <td><strong>👨‍👩‍👧 Multi-Member Dietary &amp; Allergy Profiles</strong></td>
+            <td>Accounts</td>
+            <td>Support individual dietary restrictions &amp; allergies within a household</td>
+            <td>Profile switcher UI backed by <code>profiles</code> table (<code>dietaryPreference</code>, <code>allergies</code>, <code>avatar</code>)</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <div class="pager">
+      <a href="release.html">← CI/CD &amp; OTA Pipeline</a>
+      <span></span>
+    </div>
+    <footer>Sourashtra Chef · Architecture Wiki</footer>
+  </main>
+  <script type="module" src="wiki-shell.js?v=4"></script>
+</body>
+</html>
