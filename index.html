@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sourashtra Chef — Architecture &amp; Tech Wiki</title>
+  <style>
+    :root {
+      --bg: #fffdf6;
+      --card: #ffffff;
+      --strip: #fdeed9;
+      --teal: #245961;
+      --text: #1f1a17;
+      --muted: #5c4d42;
+      --border: rgba(36, 89, 97, 0.22);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 28px 16px 48px;
+    }
+    .container { max-width: 900px; margin: 0 auto; }
+    .hero {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 26px 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 6px 20px rgba(31, 26, 23, 0.05);
+    }
+    h1 { margin: 0 0 8px; font-size: 1.75rem; color: var(--text); }
+    h1 span { color: var(--teal); }
+    .subtitle { margin: 0 0 14px; color: var(--muted); font-size: 1rem; }
+    .links { display: flex; flex-wrap: wrap; gap: 10px; }
+    .pill {
+      display: inline-block;
+      padding: 7px 14px;
+      border-radius: 8px;
+      background: var(--teal);
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .pill.secondary {
+      background: #fff;
+      color: var(--teal);
+      border: 1.5px solid var(--border);
+    }
+    .section {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 20px;
+      overflow-x: auto;
+    }
+    h2 { margin: 0 0 14px; font-size: 1.2rem; color: var(--teal); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid rgba(36, 89, 97, 0.14);
+      vertical-align: top;
+    }
+    th {
+      background: var(--strip);
+      color: var(--muted);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    tr:last-child td { border-bottom: none; }
+    footer { text-align: center; color: var(--muted); font-size: 0.84rem; margin-top: 24px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="hero">
+      <h1>👨‍🍳 Sourashtra <span>Chef</span> — Tech &amp; Infra Wiki</h1>
+      <p class="subtitle">
+        Mobile-first AI kitchen companion for iOS &amp; Android — fridge/pantry photo scanning,
+        7-day authentic Sourashtra &amp; Madurai meal planning, and live grocery diffing.
+      </p>
+      <div class="links">
+        <a class="pill" href="https://apps.apple.com/app/sourashtra-chef/id6845915218" target="_blank" rel="noopener">iOS App Store</a>
+        <a class="pill secondary" href="https://fridge-inventory-one.vercel.app" target="_blank" rel="noopener">App Website</a>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>1. Tech Stack</h2>
+      <table>
+        <thead>
+          <tr><th>Layer</th><th>Technology</th><th>Purpose</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Mobile App</strong></td><td>Expo (React Native), React, TypeScript</td><td>Cross-platform iOS &amp; Android application</td></tr>
+          <tr><td><strong>Navigation &amp; UI</strong></td><td>Expo Router, Reanimated, AsyncStorage, Google Fonts</td><td>Tab navigation, custom themes, offline cache, animations</td></tr>
+          <tr><td><strong>Device Capabilities</strong></td><td>Camera/photo picker, Apple &amp; Google Sign-In, local notifications, on-device audio metering, OTA updates</td><td>Kitchen scanning, authentication, expiry reminders, cooker whistle counter</td></tr>
+          <tr><td><strong>Backend &amp; Web</strong></td><td>Next.js (App Router), React, TypeScript</td><td>Serverless REST APIs, landing page, legal &amp; admin portals</td></tr>
+          <tr><td><strong>Database</strong></td><td>Serverless PostgreSQL</td><td>Users, inventory, dish preferences, and indexed event telemetry</td></tr>
+          <tr><td><strong>AI / Vision</strong></td><td>Google Gemini Vision</td><td>Fridge &amp; pantry photo recognition and ingredient matching</td></tr>
+          <tr><td><strong>Auth &amp; Security</strong></td><td>OAuth (Google / Apple) + HMAC-SHA256 signed sessions</td><td>Individual sign-in, session revocation, role-based admin access</td></tr>
+          <tr><td><strong>Testing</strong></td><td>Node Test Runner + TypeScript strict checks</td><td>Automated unit/integration tests and compile-time safety</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section">
+      <h2>2. Infra &amp; Release Stack</h2>
+      <table>
+        <thead>
+          <tr><th>Component</th><th>Service / Platform</th><th>Role</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Source Control</strong></td><td>Private Git Repository</td><td>Monorepo for backend APIs and mobile app</td></tr>
+          <tr><td><strong>Web &amp; API Hosting</strong></td><td>Serverless Cloud Hosting + Daily Cron</td><td>Auto-deploys backend APIs and scheduled stale-data cleanup</td></tr>
+          <tr><td><strong>Managed Database</strong></td><td>Managed Serverless Postgres</td><td>Cloud database hosting</td></tr>
+          <tr><td><strong>Mobile Cloud Builds</strong></td><td>Expo EAS Build</td><td>Cloud Linux/macOS runners producing signed Android .aab &amp; iOS .ipa</td></tr>
+          <tr><td><strong>Mobile OTA Updates</strong></td><td>Expo EAS Update</td><td>Instant JS &amp; asset updates pushed directly to installed apps</td></tr>
+          <tr><td><strong>App Distribution</strong></td><td>Google Play Console &amp; Apple App Store Connect</td><td>Store releases, TestFlight, and app signing</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <footer>Maintained as a public technical overview for Sourashtra Chef.</footer>
+  </div>
+</body>
+</html>
