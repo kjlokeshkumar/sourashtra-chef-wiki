@@ -387,6 +387,7 @@
 
     <div class="nav-label">Documentation</div>
     <a class="nav-link active" href="#overview">System Overview</a>
+    <a class="nav-link" href="#features">Features (v1.26.0)</a>
     <a class="nav-link" href="#tech-stack">Tech Stack</a>
     <a class="nav-link" href="#infra-stack">Infra &amp; Release Stack</a>
     <a class="nav-link" href="#security">Security &amp; Trust Boundaries</a>
@@ -479,13 +480,52 @@ flowchart TB
         </div>
       </div>
       <div class="aws-callout">
-        <strong>Architecture Note:</strong> Both iOS and Android clients share one stateless serverless API tier with row-level tenant isolation and automatic daily stale-inventory cleanup.
+        <strong>Architecture Note:</strong> Both iOS and Android clients share one stateless serverless API tier with row-level tenant isolation, individual OAuth accounts, and automatic daily next-day expiry cleanup.
+      </div>
+    </section>
+
+    <section id="features">
+      <h2>2. Product Features &amp; Capabilities (v1.26.0)</h2>
+      <p class="lead">End-to-end capabilities across the mobile app, AI pipeline, and admin portal.</p>
+      <div class="cards-2">
+        <div class="mini-card">
+          <h3>🍛 Cultural Welcome Hero Splash</h3>
+          <p>Animated 3-slide culinary showcase (simmering kadai, banana leaf Virundhu feast, crispy dosa &amp; sambar) on first launch, with a fast skippable hero on repeat opens.</p>
+        </div>
+        <div class="mini-card">
+          <h3>📷 AI Fridge Scan &amp; Override Learning</h3>
+          <p>Camera/library scan powered by Gemini Vision + culinary guardrails, interactive review with alternatives/renaming, and <code>scan_correction</code> telemetry.</p>
+        </div>
+        <div class="mini-card">
+          <h3>📅 7-Day Meal Plan &amp; Live To Buy Diff</h3>
+          <p>Authentic Sourashtra &amp; Madurai 7-day planner cached offline, automatically subtracting Fridge &amp; Pantry stock to build a live <strong>To Buy</strong> list.</p>
+        </div>
+        <div class="mini-card">
+          <h3>⏰ Next-Day Expiry &amp; Local Alerts</h3>
+          <p>Daily cleanup cron removes expired items the day after expiry, paired with on-device 9:00 AM reminders deep-linking straight to <strong>Alerts → Move to To Buy</strong>.</p>
+        </div>
+        <div class="mini-card">
+          <h3>🍲 Cooker Whistle Counter (Manual + Opt-In Mic)</h3>
+          <p>Shaking cooker animation, target whistle stepper, vibration alarm, keep-awake, and optional local-only audio volume detection (zero audio saved or uploaded).</p>
+        </div>
+        <div class="mini-card">
+          <h3>✨ Non-Invasive Sign-In Nudges &amp; Themes</h3>
+          <p>Soft dismissible sign-in banners for unsigned browsing, English / Tamil (<code>த</code>) localization, and <strong>Classic 3D</strong> ↔ <strong>Madurai Comedy</strong> themes.</p>
+        </div>
+        <div class="mini-card">
+          <h3>🛡️ Role-Based Admin Portal (Web + Mobile)</h3>
+          <p>Conditional mobile <strong>Admin</strong> tab + web dashboard showing DAU/WAU/MAU, Top Recipes, Top AI Scan Corrections, Feedback triage, and instant Force Sign-Out.</p>
+        </div>
+        <div class="mini-card">
+          <h3>📊 Funnel &amp; Session Telemetry</h3>
+          <p>Privacy-safe <code>anonymousId</code> &amp; <code>sessionId</code> tracking for pre-login journeys, screen views, session duration, and last screen on background/sign-out.</p>
+        </div>
       </div>
     </section>
 
     <div class="stack-grid">
       <section id="tech-stack">
-        <h2>2. Tech Stack</h2>
+        <h2>3. Tech Stack</h2>
         <p class="lead">Core frameworks, libraries, and native capabilities powering the application.</p>
         <table>
           <thead>
@@ -505,7 +545,7 @@ flowchart TB
       </section>
 
       <section id="infra-stack">
-        <h2>3. Infra &amp; Release Stack</h2>
+        <h2>4. Infra &amp; Release Stack</h2>
         <p class="lead">Managed cloud infrastructure for zero-ops scaling, automated builds, and instant OTA rollouts.</p>
         <table>
           <thead>
@@ -524,7 +564,7 @@ flowchart TB
     </div>
 
     <section id="security">
-      <h2>4. Security &amp; Trust Boundaries</h2>
+      <h2>5. Security &amp; Trust Boundaries</h2>
       <p class="lead">Defense-in-depth across device permissions, stateless/stateful session checks, and AI output filtering.</p>
       <div class="diagram-box">
         <div class="diagram-toolbar">
@@ -552,12 +592,51 @@ flowchart LR
         </div>
       </div>
       <div class="aws-callout">
-        <strong>Architecture Note:</strong> Both iOS and Android clients share one stateless serverless API tier with row-level tenant isolation and automatic daily stale-inventory cleanup.
+        <strong>Architecture Note:</strong> Both iOS and Android clients share one stateless serverless API tier with row-level tenant isolation, individual OAuth accounts, and automatic daily next-day expiry cleanup.
+      </div>
+    </section>
+
+    <section id="features">
+      <h2>2. Product Features &amp; Capabilities (v1.26.0)</h2>
+      <p class="lead">End-to-end capabilities across the mobile app, AI pipeline, and admin portal.</p>
+      <div class="cards-2">
+        <div class="mini-card">
+          <h3>🍛 Cultural Welcome Hero Splash</h3>
+          <p>Animated 3-slide culinary showcase (simmering kadai, banana leaf Virundhu feast, crispy dosa &amp; sambar) on first launch, with a fast skippable hero on repeat opens.</p>
+        </div>
+        <div class="mini-card">
+          <h3>📷 AI Fridge Scan &amp; Override Learning</h3>
+          <p>Camera/library scan powered by Gemini Vision + culinary guardrails, interactive review with alternatives/renaming, and <code>scan_correction</code> telemetry.</p>
+        </div>
+        <div class="mini-card">
+          <h3>📅 7-Day Meal Plan &amp; Live To Buy Diff</h3>
+          <p>Authentic Sourashtra &amp; Madurai 7-day planner cached offline, automatically subtracting Fridge &amp; Pantry stock to build a live <strong>To Buy</strong> list.</p>
+        </div>
+        <div class="mini-card">
+          <h3>⏰ Next-Day Expiry &amp; Local Alerts</h3>
+          <p>Daily cleanup cron removes expired items the day after expiry, paired with on-device 9:00 AM reminders deep-linking straight to <strong>Alerts → Move to To Buy</strong>.</p>
+        </div>
+        <div class="mini-card">
+          <h3>🍲 Cooker Whistle Counter (Manual + Opt-In Mic)</h3>
+          <p>Shaking cooker animation, target whistle stepper, vibration alarm, keep-awake, and optional local-only audio volume detection (zero audio saved or uploaded).</p>
+        </div>
+        <div class="mini-card">
+          <h3>✨ Non-Invasive Sign-In Nudges &amp; Themes</h3>
+          <p>Soft dismissible sign-in banners for unsigned browsing, English / Tamil (<code>த</code>) localization, and <strong>Classic 3D</strong> ↔ <strong>Madurai Comedy</strong> themes.</p>
+        </div>
+        <div class="mini-card">
+          <h3>🛡️ Role-Based Admin Portal (Web + Mobile)</h3>
+          <p>Conditional mobile <strong>Admin</strong> tab + web dashboard showing DAU/WAU/MAU, Top Recipes, Top AI Scan Corrections, Feedback triage, and instant Force Sign-Out.</p>
+        </div>
+        <div class="mini-card">
+          <h3>📊 Funnel &amp; Session Telemetry</h3>
+          <p>Privacy-safe <code>anonymousId</code> &amp; <code>sessionId</code> tracking for pre-login journeys, screen views, session duration, and last screen on background/sign-out.</p>
+        </div>
       </div>
     </section>
 
     <section id="workflows">
-      <h2>5. Core Workflows</h2>
+      <h2>6. Core Workflows</h2>
       <p class="lead">Interactive sequence views of AI fridge scanning, 7-day grocery diffing, and authentication.</p>
       <div class="tabs">
         <button class="tab-btn active" onclick="showTab('scan', this)">📷 AI Fridge Scan &amp; Corrections</button>
@@ -622,31 +701,109 @@ flowchart LR
         </div>
       </div>
       <div class="aws-callout">
-        <strong>Architecture Note:</strong> Both iOS and Android clients share one stateless serverless API tier with row-level tenant isolation and automatic daily stale-inventory cleanup.
+        <strong>Architecture Note:</strong> Both iOS and Android clients share one stateless serverless API tier with row-level tenant isolation, individual OAuth accounts, and automatic daily next-day expiry cleanup.
+      </div>
+    </section>
+
+    <section id="features">
+      <h2>2. Product Features &amp; Capabilities (v1.26.0)</h2>
+      <p class="lead">End-to-end capabilities across the mobile app, AI pipeline, and admin portal.</p>
+      <div class="cards-2">
+        <div class="mini-card">
+          <h3>🍛 Cultural Welcome Hero Splash</h3>
+          <p>Animated 3-slide culinary showcase (simmering kadai, banana leaf Virundhu feast, crispy dosa &amp; sambar) on first launch, with a fast skippable hero on repeat opens.</p>
+        </div>
+        <div class="mini-card">
+          <h3>📷 AI Fridge Scan &amp; Override Learning</h3>
+          <p>Camera/library scan powered by Gemini Vision + culinary guardrails, interactive review with alternatives/renaming, and <code>scan_correction</code> telemetry.</p>
+        </div>
+        <div class="mini-card">
+          <h3>📅 7-Day Meal Plan &amp; Live To Buy Diff</h3>
+          <p>Authentic Sourashtra &amp; Madurai 7-day planner cached offline, automatically subtracting Fridge &amp; Pantry stock to build a live <strong>To Buy</strong> list.</p>
+        </div>
+        <div class="mini-card">
+          <h3>⏰ Next-Day Expiry &amp; Local Alerts</h3>
+          <p>Daily cleanup cron removes expired items the day after expiry, paired with on-device 9:00 AM reminders deep-linking straight to <strong>Alerts → Move to To Buy</strong>.</p>
+        </div>
+        <div class="mini-card">
+          <h3>🍲 Cooker Whistle Counter (Manual + Opt-In Mic)</h3>
+          <p>Shaking cooker animation, target whistle stepper, vibration alarm, keep-awake, and optional local-only audio volume detection (zero audio saved or uploaded).</p>
+        </div>
+        <div class="mini-card">
+          <h3>✨ Non-Invasive Sign-In Nudges &amp; Themes</h3>
+          <p>Soft dismissible sign-in banners for unsigned browsing, English / Tamil (<code>த</code>) localization, and <strong>Classic 3D</strong> ↔ <strong>Madurai Comedy</strong> themes.</p>
+        </div>
+        <div class="mini-card">
+          <h3>🛡️ Role-Based Admin Portal (Web + Mobile)</h3>
+          <p>Conditional mobile <strong>Admin</strong> tab + web dashboard showing DAU/WAU/MAU, Top Recipes, Top AI Scan Corrections, Feedback triage, and instant Force Sign-Out.</p>
+        </div>
+        <div class="mini-card">
+          <h3>📊 Funnel &amp; Session Telemetry</h3>
+          <p>Privacy-safe <code>anonymousId</code> &amp; <code>sessionId</code> tracking for pre-login journeys, screen views, session duration, and last screen on background/sign-out.</p>
+        </div>
       </div>
     </section>
 
     <section id="data-model">
-      <h2>6. Data Model &amp; Extensible Telemetry</h2>
+      <h2>7. Data Model &amp; Extensible Telemetry</h2>
       <p class="lead">Lean relational tables paired with a hybrid universal-column + GIN-indexed JSONB event store.</p>
       <table>
         <thead>
           <tr><th>Entity</th><th>Purpose</th><th>Key Design Highlights</th></tr>
         </thead>
         <tbody>
-          <tr><td><code>users</code></td><td>Accounts, roles &amp; preferences</td><td>Stores OAuth identity, <code>role</code>, <code>sessionVersion</code>, <code>householdSize</code>, <code>spiceLevel</code>, <code>totalScans</code>, <code>lastActiveAt</code></td></tr>
+          <tr><td><code>users</code></td><td>Accounts, roles &amp; preferences</td><td>Stores OAuth identity, <code>role</code>, <code>sessionVersion</code>, <code>householdSize</code>, <code>spiceLevel</code>, <code>totalScans</code>, <code>lastActiveAt</code> (legacy <code>profiles</code> proxied cleanly)</td></tr>
           <tr><td><code>inventory</code></td><td>Per-user Fridge &amp; Pantry stock</td><td>Row-scoped by <code>userId</code> with <code>expirationDate</code>, storage category, and automatic next-day stale cleanup</td></tr>
           <tr><td><code>user_dish_feedback</code></td><td>Recipe likes, favorites &amp; cook counts</td><td>Unique <code>(userId, dishSlug)</code> tracking <code>reaction</code>, <code>isFavorite</code>, <code>cookedCount</code></td></tr>
           <tr><td><code>user_events</code></td><td>Searchable, future-proof analytics</td><td>Fixed universal indexed columns (<code>eventType</code>, <code>screen</code>, <code>targetId</code>, <code>sessionId</code>, <code>anonymousId</code>, <code>durationMs</code>) + GIN-indexed <code>metadata JSONB</code></td></tr>
         </tbody>
       </table>
       <div class="aws-callout">
-        <strong>Architecture Note:</strong> Both iOS and Android clients share one stateless serverless API tier with row-level tenant isolation and automatic daily stale-inventory cleanup.
+        <strong>Architecture Note:</strong> Both iOS and Android clients share one stateless serverless API tier with row-level tenant isolation, individual OAuth accounts, and automatic daily next-day expiry cleanup.
+      </div>
+    </section>
+
+    <section id="features">
+      <h2>2. Product Features &amp; Capabilities (v1.26.0)</h2>
+      <p class="lead">End-to-end capabilities across the mobile app, AI pipeline, and admin portal.</p>
+      <div class="cards-2">
+        <div class="mini-card">
+          <h3>🍛 Cultural Welcome Hero Splash</h3>
+          <p>Animated 3-slide culinary showcase (simmering kadai, banana leaf Virundhu feast, crispy dosa &amp; sambar) on first launch, with a fast skippable hero on repeat opens.</p>
+        </div>
+        <div class="mini-card">
+          <h3>📷 AI Fridge Scan &amp; Override Learning</h3>
+          <p>Camera/library scan powered by Gemini Vision + culinary guardrails, interactive review with alternatives/renaming, and <code>scan_correction</code> telemetry.</p>
+        </div>
+        <div class="mini-card">
+          <h3>📅 7-Day Meal Plan &amp; Live To Buy Diff</h3>
+          <p>Authentic Sourashtra &amp; Madurai 7-day planner cached offline, automatically subtracting Fridge &amp; Pantry stock to build a live <strong>To Buy</strong> list.</p>
+        </div>
+        <div class="mini-card">
+          <h3>⏰ Next-Day Expiry &amp; Local Alerts</h3>
+          <p>Daily cleanup cron removes expired items the day after expiry, paired with on-device 9:00 AM reminders deep-linking straight to <strong>Alerts → Move to To Buy</strong>.</p>
+        </div>
+        <div class="mini-card">
+          <h3>🍲 Cooker Whistle Counter (Manual + Opt-In Mic)</h3>
+          <p>Shaking cooker animation, target whistle stepper, vibration alarm, keep-awake, and optional local-only audio volume detection (zero audio saved or uploaded).</p>
+        </div>
+        <div class="mini-card">
+          <h3>✨ Non-Invasive Sign-In Nudges &amp; Themes</h3>
+          <p>Soft dismissible sign-in banners for unsigned browsing, English / Tamil (<code>த</code>) localization, and <strong>Classic 3D</strong> ↔ <strong>Madurai Comedy</strong> themes.</p>
+        </div>
+        <div class="mini-card">
+          <h3>🛡️ Role-Based Admin Portal (Web + Mobile)</h3>
+          <p>Conditional mobile <strong>Admin</strong> tab + web dashboard showing DAU/WAU/MAU, Top Recipes, Top AI Scan Corrections, Feedback triage, and instant Force Sign-Out.</p>
+        </div>
+        <div class="mini-card">
+          <h3>📊 Funnel &amp; Session Telemetry</h3>
+          <p>Privacy-safe <code>anonymousId</code> &amp; <code>sessionId</code> tracking for pre-login journeys, screen views, session duration, and last screen on background/sign-out.</p>
+        </div>
       </div>
     </section>
 
     <section id="release-pipeline">
-      <h2>7. Dual-Channel Release Pipeline</h2>
+      <h2>8. Dual-Channel Release Pipeline</h2>
       <p class="lead">Fast JS/UI iteration via EAS OTA updates, and full native releases via EAS Cloud Build.</p>
       <div class="diagram-box">
         <div class="diagram-toolbar">
@@ -664,7 +821,46 @@ flowchart LR
         </div>
       </div>
       <div class="aws-callout">
-        <strong>Architecture Note:</strong> Both iOS and Android clients share one stateless serverless API tier with row-level tenant isolation and automatic daily stale-inventory cleanup.
+        <strong>Architecture Note:</strong> Both iOS and Android clients share one stateless serverless API tier with row-level tenant isolation, individual OAuth accounts, and automatic daily next-day expiry cleanup.
+      </div>
+    </section>
+
+    <section id="features">
+      <h2>2. Product Features &amp; Capabilities (v1.26.0)</h2>
+      <p class="lead">End-to-end capabilities across the mobile app, AI pipeline, and admin portal.</p>
+      <div class="cards-2">
+        <div class="mini-card">
+          <h3>🍛 Cultural Welcome Hero Splash</h3>
+          <p>Animated 3-slide culinary showcase (simmering kadai, banana leaf Virundhu feast, crispy dosa &amp; sambar) on first launch, with a fast skippable hero on repeat opens.</p>
+        </div>
+        <div class="mini-card">
+          <h3>📷 AI Fridge Scan &amp; Override Learning</h3>
+          <p>Camera/library scan powered by Gemini Vision + culinary guardrails, interactive review with alternatives/renaming, and <code>scan_correction</code> telemetry.</p>
+        </div>
+        <div class="mini-card">
+          <h3>📅 7-Day Meal Plan &amp; Live To Buy Diff</h3>
+          <p>Authentic Sourashtra &amp; Madurai 7-day planner cached offline, automatically subtracting Fridge &amp; Pantry stock to build a live <strong>To Buy</strong> list.</p>
+        </div>
+        <div class="mini-card">
+          <h3>⏰ Next-Day Expiry &amp; Local Alerts</h3>
+          <p>Daily cleanup cron removes expired items the day after expiry, paired with on-device 9:00 AM reminders deep-linking straight to <strong>Alerts → Move to To Buy</strong>.</p>
+        </div>
+        <div class="mini-card">
+          <h3>🍲 Cooker Whistle Counter (Manual + Opt-In Mic)</h3>
+          <p>Shaking cooker animation, target whistle stepper, vibration alarm, keep-awake, and optional local-only audio volume detection (zero audio saved or uploaded).</p>
+        </div>
+        <div class="mini-card">
+          <h3>✨ Non-Invasive Sign-In Nudges &amp; Themes</h3>
+          <p>Soft dismissible sign-in banners for unsigned browsing, English / Tamil (<code>த</code>) localization, and <strong>Classic 3D</strong> ↔ <strong>Madurai Comedy</strong> themes.</p>
+        </div>
+        <div class="mini-card">
+          <h3>🛡️ Role-Based Admin Portal (Web + Mobile)</h3>
+          <p>Conditional mobile <strong>Admin</strong> tab + web dashboard showing DAU/WAU/MAU, Top Recipes, Top AI Scan Corrections, Feedback triage, and instant Force Sign-Out.</p>
+        </div>
+        <div class="mini-card">
+          <h3>📊 Funnel &amp; Session Telemetry</h3>
+          <p>Privacy-safe <code>anonymousId</code> &amp; <code>sessionId</code> tracking for pre-login journeys, screen views, session duration, and last screen on background/sign-out.</p>
+        </div>
       </div>
     </section>
 
