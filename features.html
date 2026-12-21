@@ -74,6 +74,7 @@
           <tr><td><strong>🔐 Apple &amp; Google Sign-In</strong></td><td>Account Tab</td><td>Native Apple / Google OAuth</td><td>Individual accounts, household size, spice level, soft nudges</td><td>HMAC-SHA256 + <code>sessionVersion</code></td></tr>
           <tr><td><strong>🎨 Themes &amp; Language</strong></td><td>Header &amp; Account</td><td><code>EN/த</code> + Theme toggle</td><td>Classic 3D ↔ Madurai Comedy; persistent bottom tab bar</td><td><code>AsyncStorage</code></td></tr>
           <tr><td><strong>📢 Store Update Prompt</strong></td><td>Kitchen Tab</td><td>Auto-check on launch</td><td>24h dismissible banner linking App Store &amp; Play Store</td><td><code>GET /api/version</code></td></tr>
+          <tr><td><strong>⭐ App Store &amp; Play Review Nudge</strong></td><td>Recipes &amp; Account</td><td>3rd like/cook or Account tap</td><td>Non-blocking review prompt (60-day cooldown) linking store review</td><td><code>store_review_*</code> events</td></tr>
           <tr><td><strong>🛡️ Role-Split Admin Portal</strong></td><td>Admin Tab</td><td>0.5s Refresh + Role tabs</td><td>DAU/WAU/MAU, Force Sign-Out, Activity split: Users / Anon / Admin</td><td><code>GET/POST /api/admin</code></td></tr>
         </tbody>
       </table>
