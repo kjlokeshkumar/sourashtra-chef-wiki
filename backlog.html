@@ -76,11 +76,11 @@
             <td><strong>🌐 3-Language Translation Matrix</strong></td>
             <td>Localization</td>
             <td>Eliminate mixed English / Tamil / Sourashtra labels across UI, ingredients, and recipes</td>
-            <td>Canonical 3-column table (<strong>English</strong> | <strong>Tamil</strong> | <strong>Sourashtra in English script</strong>), audited and refined with native speakers</td>
+            <td>Canonical 3-column table (<strong>English</strong> | <strong>Tamil</strong> | <strong>Sourashtra in English script</strong>), audited and refined with native speakers; shorten bottom-tab labels so they stop truncating in Tamil/Madurai modes</td>
           </tr>
           <tr>
             <td><strong>P1</strong></td>
-            <td><strong>🎙️ AI Voice Search &amp; Hands-Free Queries</strong></td>
+            <td><strong>🎙 AI Voice Search &amp; Hands-Free Queries</strong></td>
             <td>Search &amp; Recipes</td>
             <td>Let users ask naturally while cooking (e.g. <em>&ldquo;What can I cook with brinjal &amp; tomato?&rdquo;</em>) in English, Tamil, or Sourashtra</td>
             <td>Speech-to-text + Gemini intent parser routing to Recipes, Fridge Inventory, or Cook Companion timers</td>
@@ -119,6 +119,62 @@
             <td>Accounts</td>
             <td>Support individual dietary restrictions &amp; allergies within a household</td>
             <td>Profile switcher UI backed by <code>profiles</code> table (<code>dietaryPreference</code>, <code>allergies</code>, <code>avatar</code>)</td>
+          </tr>
+          <tr>
+            <td><strong>P1</strong></td>
+            <td><strong>⚖️ Fix 150g Default Ingredient Weight Bug (#15)</strong></td>
+            <td>Recipes &amp; To Buy</td>
+            <td>Herbs, chillies, and spices currently default to 150 g each in nutrition tables (e.g., Thakkali Pongal: 150g mint/coriander/chillies → 935 kcal; Joman Pilchar: 1060 kcal) and inflate <code>/api/shopping-list</code> 7-day totals (4.8 kg tomatoes, 4.5 kg onions, 410 g curry leaves)</td>
+            <td>Audit weight parsing in <code>sourashtra-recipes.ts</code> and shopping-list aggregation (from v1.26.0 walkthrough)</td>
+          </tr>
+          <tr>
+            <td><strong>P1</strong></td>
+            <td><strong>🖼️ Replace Watermarked &amp; Mismatched Recipe/Inventory Images (#16)</strong></td>
+            <td>Recipes &amp; Kitchen</td>
+            <td>Swap YouTube thumbnails containing baked-in text (e.g., Pilchar Bhurko Koli Varuval) and mismatched dishes (Gullu Pongal showing Paruthi Paal Sadam) with clean, text-free assets</td>
+            <td>Audit and replace watermarked/mismatched dish photos and fix inventory thumbnail matching (SkinnyPop → herb leaf; manual Chicken biriyani → raw chicken)</td>
+          </tr>
+          <tr>
+            <td><strong>P1</strong></td>
+            <td><strong>🍽️ Enforce Meal-Pairing Compatibility Rules (#17)</strong></td>
+            <td>7-Day Planner</td>
+            <td>Prevent mismatched meal pairings such as sweet tiffin (Loni Appam) with egg curry (Anda Ounty) in Both mode, or two gravies (Fish Ounty + Egg Ounty) without a carb base in Non-Veg mode</td>
+            <td>Add dish-type pairing constraints to the 7-Day Planner generator across Both and Non-Veg modes</td>
+          </tr>
+          <tr>
+            <td><strong>P1</strong></td>
+            <td><strong>⏱️ Guard Utensil Fallback Templates &amp; Sync Timer Defaults (#18)</strong></td>
+            <td>Cook Companion</td>
+            <td>Prevent the generic Rice Cooker (18m) template from appearing on non-rice dishes (Joman Pilchar step 1) and fix Instant Pot timer modal showing stale duration (18m on first open vs. 8m on second)</td>
+            <td>Guard utensil fallback rules for non-rice dishes and sync timer modal state with the selected step&rsquo;s duration on open</td>
+          </tr>
+          <tr>
+            <td><strong>P1</strong></td>
+            <td><strong>🚀 Fix Splash Screen Flash &amp; Available Counter Race Condition (#19)</strong></td>
+            <td>UI / Startup</td>
+            <td>White text (Sourashtra Chef, Skip, Simmered in Tradition) flashes over cream on launch; Available badge renders <code>9/0</code> before settling to <code>9/9</code> alongside &ldquo;Loading kitchen...&rdquo;</td>
+            <td>Add a dark fallback background or bundle the hero splash image locally, fix the Available counter race condition, and replace &ldquo;Loading kitchen...&rdquo; with a lightweight skeleton/cache</td>
+          </tr>
+          <tr>
+            <td><strong>P2</strong></td>
+            <td><strong>🎨 Launcher Icon, Truncated Nav &amp; Theme/Language Clarity (#20)</strong></td>
+            <td>Branding &amp; UX</td>
+            <td>Android display name truncates to &ldquo;Sourashtra ...&rdquo;, launcher icon has an unreadable micro-tagline, Tamil/Madurai bottom-tab labels truncate, duplicate pill appears on recipe modal, and Language vs. Vibe controls blur together</td>
+            <td>Shorten Android display name, remove micro-tagline from launcher icon, shorten Tamil/Madurai bottom-tab labels (tie into #4), remove duplicate &ldquo;Traditional Sourashtra tempering &amp; preparation&rdquo; pill, and visually separate Language (EN/தமிழ்) from Vibe (Classic/Madurai)</td>
+          </tr>
+          <tr>
+            <td><strong>P2</strong></td>
+            <td><strong>📈 Parse Feedback JSON &amp; Audit Telemetry Counters (#21)</strong></td>
+            <td>Admin Portal</td>
+            <td>Feedback entries render as raw JSON strings (<code>{&quot;note&quot;:&quot;&quot;,&quot;vibe&quot;:...}</code>), AI Scans stayed at 0 after running a Scan, and <code>appliances_updated</code> fires per preset toggle (Unsigned Events: 740)</td>
+            <td>Render <code>user_events</code>/feedback entries as readable text &amp; chips, verify <code>totalScans</code> vs. no-food scan counting, and debounce <code>appliances_updated</code> per preset toggle</td>
+          </tr>
+          <tr>
+            <td><strong>P2</strong></td>
+            <td><strong>⌨️ Scan Manual-Entry Keyboard Polish &amp; Demo Data Cleanup (#22)</strong></td>
+            <td>Scan &amp; Kitchen</td>
+            <td>Manual-entry input gets obscured by the keyboard after Gemini Vision returns &ldquo;AI couldn&rsquo;t identify food in this photo&rdquo;; stray test items (Viraaj) remain in demo/test accounts</td>
+            <td>Ensure the manual-entry input scrolls cleanly above the keyboard on fallback and purge stray test items (Viraaj) from demo/test accounts</td>
           </tr>
         </tbody>
       </table>
