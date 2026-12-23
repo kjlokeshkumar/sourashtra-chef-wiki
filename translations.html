@@ -23,6 +23,12 @@
       <p class="lead" style="background:#fffbeb;border-left:4px solid #f59e0b;padding:12px 14px;border-radius:6px;">
         <strong>Note:</strong> Madurai Sourashtra (spoken in Madurai, Tamil Nadu) is a distinct language blending Marathi, Gujarati, Telugu, and Tamil words — it is <strong>not</strong> modern Gujarati. Unverified UI phrases are marked <em>Needs Madurai Sourashtra</em> for manual review rather than guessing.
       </p>
+      <div id="glossary-toolbar" style="position:sticky;top:12px;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:#ffffff;border:1px solid #dfe1e6;border-radius:8px;padding:10px 14px;margin:14px 0;box-shadow:0 4px 12px rgba(9,30,66,0.08);">
+        <button id="btn-copy-json" type="button" style="background:#0052cc;color:#fff;border:none;border-radius:6px;padding:8px 14px;font-weight:600;cursor:pointer;">💾 Save &amp; Copy JSON</button>
+        <button id="btn-download-json" type="button" style="background:#00875a;color:#fff;border:none;border-radius:6px;padding:8px 14px;font-weight:600;cursor:pointer;">⬇️ Download JSON</button>
+        <button id="btn-reset-edits" type="button" style="background:#f4f5f7;color:#172b4d;border:1px solid #dfe1e6;border-radius:6px;padding:8px 12px;font-weight:600;cursor:pointer;">↺ Reset</button>
+        <span id="save-status" style="font-size:13px;color:#5e6c84;margin-left:auto;">Edit any Tamil or Madurai Sourashtra box — auto-saves in browser.</span>
+      </div>
 
       <h3>1. App Navigation, Tabs &amp; Actions</h3>
       <table>
@@ -119,5 +125,97 @@
     </section>
   </main>
   <script type="module" src="wiki-shell.js"></script>
+  <script>
+    (function () {
+      const STORAGE_KEY = 'sourashtraGlossaryV1';
+      let saved = {};
+      try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') || {}; } catch {}
+
+      const statusEl = document.getElementById('save-status');
+      const setStatus = (msg) => { if (statusEl) statusEl.textContent = msg; };
+
+      const inputs = [];
+      document.querySelectorAll('main table tbody tr').forEach((row, idx) => {
+        const cells = row.querySelectorAll('td');
+        if (cells.length < 3) return;
+        const rowKey = (cells[0].textContent || ('row_' + idx)).trim();
+        const editableIndices = [cells.length - 2, cells.length - 1];
+        editableIndices.forEach((colIdx, slot) => {
+          const td = cells[colIdx];
+          const fieldKey = rowKey + '::' + (slot === 0 ? 'ta' : 'sourashtra');
+          const defaultText = (td.textContent || '').trim();
+          const isPlaceholder = defaultText.startsWith('Needs Madurai Sourashtra');
+          const initialVal = saved[fieldKey] !== undefined ? saved[fieldKey] : (isPlaceholder ? '' : defaultText);
+
+          const input = document.createElement('input');
+          input.type = 'text';
+          input.value = initialVal;
+          input.placeholder = isPlaceholder ? 'Type Madurai Sourashtra (English words)...' : defaultText;
+          input.style.cssText = 'width:100%;min-width:170px;box-sizing:border-box;padding:6px 8px;border:1px solid #c1c7d0;border-radius:5px;font:inherit;font-size:13px;background:' + (saved[fieldKey] !== undefined ? '#f0fdf4' : '#ffffff') + ';';
+          input.addEventListener('input', () => {
+            saved[fieldKey] = input.value;
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+            input.style.background = '#f0fdf4';
+            setStatus('Saved locally (' + Object.keys(saved).length + ' edited)');
+          });
+          td.textContent = '';
+          td.appendChild(input);
+          inputs.push({ rowKey, cells, colIdx, slot, input });
+        });
+      });
+
+      function collectGlossary() {
+        const rows = [];
+        document.querySelectorAll('main table tbody tr').forEach((row) => {
+          const cells = row.querySelectorAll('td');
+          if (cells.length < 3) return;
+          const getVal = (c) => {
+            const inp = c.querySelector('input');
+            return inp ? inp.value.trim() : (c.textContent || '').trim();
+          };
+          if (cells.length === 4) {
+            rows.push({
+              key: getVal(cells[0]),
+              english: getVal(cells[1]),
+              tamil: getVal(cells[2]),
+              maduraiSourashtra: getVal(cells[3]),
+            });
+          } else {
+            rows.push({
+              english: getVal(cells[0]),
+              tamil: getVal(cells[1]),
+              maduraiSourashtra: getVal(cells[2]),
+            });
+          }
+        });
+        return rows;
+      }
+
+      document.getElementById('btn-copy-json')?.addEventListener('click', async () => {
+        const json = JSON.stringify(collectGlossary(), null, 2);
+        try {
+          await navigator.clipboard.writeText(json);
+          setStatus('Saved & copied JSON! Paste it in chat to commit permanently.');
+        } catch {
+          setStatus('Saved locally (clipboard blocked — use Download JSON).');
+        }
+      });
+
+      document.getElementById('btn-download-json')?.addEventListener('click', () => {
+        const json = JSON.stringify(collectGlossary(), null, 2);
+        const blob = new Blob([json], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'sourashtra-glossary.json';
+        a.click();
+        setStatus('Downloaded sourashtra-glossary.json');
+      });
+
+      document.getElementById('btn-reset-edits')?.addEventListener('click', () => {
+        localStorage.removeItem(STORAGE_KEY);
+        location.reload();
+      });
+    })();
+  </script>
 </body>
 </html>
